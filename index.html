@@ -639,6 +639,26 @@ body.noscroll{overflow:hidden}
 #tab-dash .card{background:linear-gradient(165deg,rgba(12,36,54,.82),rgba(6,20,32,.9))}
 .wrap{position:relative;z-index:1}
 
+/* ================= NAMA & ORANG BERJALAN SEBAGAI TAUTAN PROFIL ================= */
+.devName{display:inline-flex;align-items:center;gap:6px;font-size:16.5px;font-weight:800;line-height:1.25;
+  color:var(--ink);text-decoration:none;cursor:pointer;border-radius:8px;transition:.2s;width:max-content}
+.devName svg{width:14px;height:14px;color:var(--cyan);transition:.2s;flex:0 0 auto}
+.devName:hover,.devName:focus-visible{color:#fff;
+  background:linear-gradient(90deg,rgba(56,189,248,.18),rgba(167,139,250,.14));
+  box-shadow:0 0 0 6px rgba(56,189,248,.10)}
+.devName:hover svg,.devName:focus-visible svg{transform:translate(2px,-2px);color:#7dd3fc}
+.devName:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.devWalkLink{display:block;cursor:pointer;border-radius:12px;transition:transform .22s,filter .22s}
+.devWalkLink:hover,.devWalkLink:focus-visible{transform:translateY(-2px);
+  filter:brightness(1.1) drop-shadow(0 0 18px rgba(56,189,248,.45))}
+.devWalkLink:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.devWalkBadge{position:absolute;left:50%;bottom:-3px;transform:translate(-50%,6px);white-space:nowrap;
+  font-family:var(--mono);font-size:7.6px;letter-spacing:.1em;color:#031018;font-weight:800;
+  padding:3px 7px;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#a78bfa);
+  opacity:0;pointer-events:none;transition:.22s;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.devWalkLink:hover .devWalkBadge,.devWalkLink:focus-visible .devWalkBadge{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){.devWalkBadge{font-size:7px;padding:2.5px 6px}}
+
 </style>
 </head>
 <body>
@@ -1079,10 +1099,13 @@ body.noscroll{overflow:hidden}
     </button>
     <div class="devScene">
       <span class="dvStars" aria-hidden="true"></span>
-      <div class="devWalk" aria-hidden="true">
+      <a class="devWalk devWalkLink" id="devWalkLink" href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener"
+         aria-label="Buka profil Mohamad Hartadi di tab baru"
+         data-tip="<b>Mohamad Hartadi</b><br>Ketuk orang berjalan atau namanya untuk membuka halaman profil di tab baru.">
         <video class="wkVid" id="devWalkVid" autoplay loop muted playsinline preload="auto" disablepictureinpicture></video>
         <div class="wkGround"></div>
-      </div>
+        <span class="devWalkBadge">BUKA PROFIL &#8599;</span>
+      </a>
       <div class="wkFallbackBox" id="wkFallback" aria-hidden="true">
         <svg class="wkSvg" viewBox="0 0 130 180">
           <defs>
@@ -1107,7 +1130,10 @@ body.noscroll{overflow:hidden}
     </div>
     <div class="devHead">
       <span>PROGRAMMER &amp; KONTAK</span>
-      <b>Mohamad Hartadi</b>
+      <a class="devName" id="devNameLink" href="https://adikds-byte.github.io/My-Profil/" target="_blank" rel="noopener"
+         data-tip="<b>Mohamad Hartadi</b><br>Buka halaman profil lengkap di tab baru.">Mohamad Hartadi
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h5"/></svg>
+      </a>
       <div class="mut" style="font-size:11px">Konsultan Teknik Sipil, Geoteknik &amp; Programmer</div>
     </div>
     <div class="devBody">
