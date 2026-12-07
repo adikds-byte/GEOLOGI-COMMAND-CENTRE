@@ -659,6 +659,27 @@ body.noscroll{overflow:hidden}
 .devWalkLink:hover .devWalkBadge,.devWalkLink:focus-visible .devWalkBadge{opacity:1;transform:translate(-50%,0)}
 @media(max-width:520px){.devWalkBadge{font-size:7px;padding:2.5px 6px}}
 
+/* ================= TOPIK CEPAT: umpan balik klik ================= */
+#chatTopics button.on{border-color:rgba(56,189,248,.8)!important;
+  background:linear-gradient(90deg,rgba(56,189,248,.22),rgba(167,139,250,.16))!important;color:#fff!important;
+  box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+#chatTopics button:active{transform:scale(.985)}
+@keyframes cardFlash{0%{box-shadow:0 0 0 0 rgba(56,189,248,.55);border-color:rgba(56,189,248,.95)}
+  100%{box-shadow:0 0 0 16px rgba(56,189,248,0);border-color:var(--line2)}}
+.chatCard.flash{animation:cardFlash 1.5s ease}
+@media(prefers-reduced-motion:reduce){.chatCard.flash{animation:none}}
+
+/* ================= PANEL CHAT TAB: tinggi tetap, log bergulir sendiri ================= */
+#tab-chat .grid > .card:first-child{height:min(76vh,780px);min-height:520px;display:flex;flex-direction:column;overflow:hidden}
+#tab-chat .grid > .card:first-child .chatWrap{min-height:0;flex:1 1 auto}
+#tab-chat .grid > .card:first-child .chatLog{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;max-height:none}
+@media(max-width:1100px){
+  #tab-chat .grid > .card:first-child{height:min(72vh,680px)}
+}
+@media(max-width:640px){
+  #tab-chat .grid > .card:first-child{height:min(76vh,720px);min-height:460px}
+}
+
 </style>
 </head>
 <body>
@@ -3394,12 +3415,54 @@ function renderTopics(){
   const el=$('#chatTopics'); if(!el) return;
   el.innerHTML=KB.map(k=>`<button data-topic="${k.id}" type="button" style="width:100%;text-align:left;display:flex;gap:8px;align-items:center;padding:7px 9px;margin-bottom:5px;border-radius:9px;border:1px solid var(--line);background:rgba(10,34,51,.5);color:var(--ink2);font-size:11.5px;cursor:pointer">
     <span class="mono" style="font-size:8.5px;color:var(--cyan);min-width:52px">${k.tag}</span><span style="flex:1">${k.t}</span><span style="color:var(--mut)">&#8250;</span></button>`).join('');
-  el.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>{
-    const kb=KB.find(k=>k.id===b.getAttribute('data-topic'));
-    if(!kb) return;
-    if($('#chatOv')?.classList.contains('on')){ pushAnswer(kb); }
-    else { switchTab('chat'); pushAnswer(kb); }
-  }));
+  el.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>openTopic(b.getAttribute('data-topic'),b)));
+}
+
+function scrollToCard(card){
+  const log=chatEl('.chatLog'); if(!log||!card) return;
+  requestAnimationFrame(()=>{
+    const d=card.getBoundingClientRect().top-log.getBoundingClientRect().top-6;
+    log.scrollTo({top:Math.max(0,log.scrollTop+d),behavior:'smooth'});
+  });
+}
+function chatTargetRoot(){
+  const ov=$('#chatOv');
+  if(ov&&ov.classList.contains('on')) return ov.querySelector('.chatWrap');
+  return $('#tab-chat .chatWrap');
+}
+function openTopic(id,btn){
+  const kb=KB.find(k=>k.id===id); if(!kb) return;
+  const ov=$('#chatOv'), inOv=!!(ov&&ov.classList.contains('on'));
+  if(!inOv){
+    const tab=$('#tab-chat');
+    if(tab&&!tab.classList.contains('on')) switchTab('chat');
+    const r=$('#tab-chat .chatWrap'); if(r) chatBind(r);
+  }
+  if(btn){
+    const box=btn.closest('#chatTopics');
+    if(box) box.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  }
+  let card=null;
+  try{ card=pushAnswer(kb); }
+  catch(e){
+    card=addBubble('<div style="font-size:11.5px"><b>Topik ini belum dapat dibuka.</b><div class="mut" style="margin-top:4px">Coba pilih topik lain atau tulis pertanyaan langsung.</div></div>','bot');
+  }
+  if(card){
+    card.classList.add('flash');
+    setTimeout(()=>card.classList.remove('flash'),1600);
+    scrollToCard(card);
+    if(!inOv){
+      const holder=$('#tab-chat .grid .card');
+      setTimeout(()=>{
+        if(!holder) return;
+        const r=holder.getBoundingClientRect();
+        const out=r.top<60||r.top>window.innerHeight-160;
+        if(out) holder.scrollIntoView({behavior:'smooth',block:'start'});
+      },140);
+    }
+  }
+  return card;
 }
 
 function addBubble(html, role='bot'){
@@ -3409,6 +3472,7 @@ function addBubble(html, role='bot'){
   else { d.className='chatCard'; d.innerHTML=html; }
   log.appendChild(d);
   log.scrollTop=log.scrollHeight;
+  requestAnimationFrame(()=>{ log.scrollTop=log.scrollHeight; });
   return d;
 }
 
@@ -3435,7 +3499,7 @@ function sendChat(){
   inp.value='';
   addBubble(esc(q),'user');
   const {kb,score}=scoreKB(q);
-  if(kb && score>=3){ setTimeout(()=>pushAnswer(kb),110); return; }
+  if(kb && score>=3){ setTimeout(()=>{ const c=pushAnswer(kb); scrollToCard(c); },110); return; }
   wikiAnswer(q);
 }
 
@@ -3513,6 +3577,7 @@ function pushAnswer(kb){
     }));
   }
   if(!$('#chatOv')?.classList.contains('on')){ CHAT.unread++; const c=$('#chatFabCnt'); if(c){ c.textContent=CHAT.unread; c.classList.add('on'); } }
+  return el;
 }
 
 function exportAnswer(kb){
@@ -3548,6 +3613,7 @@ async function wikiAnswer(q){
     holder.innerHTML=`<div style="font-size:11.5px"><b>Topik belum ada di basis laporan</b>
       <div class="mut" style="margin-top:4px">Saya tidak menemukan ringkasan daring untuk &ldquo;${esc(q)}&rdquo;. Coba kata kunci lain (mis. <i>lugeon</i>, <i>RQD</i>, <i>aluvium</i>), atau pilih topik di panel kanan.</div>
       ${sourceLinks(q)}</div>`;
+    scrollToCard(holder);
     return;
   }
   const img=data.thumbnail?.source?`<img src="${data.thumbnail.source}" alt="" style="width:100%;max-width:180px;border-radius:8px;border:1px solid var(--line2)" />`:'';
@@ -3559,6 +3625,7 @@ async function wikiAnswer(q){
     <div class="note" style="margin-top:8px;font-size:11px"><b>Catatan:</b> ringkasan dari Wikipedia, bukan dari laporan proyek.</div>
     ${sourceLinks(data.title||q)}
     <div style="margin-top:6px"><a href="${data.content_urls?.desktop?.page||'#'}" target="_blank" rel="noopener" class="pill c" style="text-decoration:none;font-size:9.5px;padding:3px 8px">Buka artikel lengkap &#8599;</a></div>`;
+  scrollToCard(holder);
 }
 
 function fitChat(){
@@ -3567,9 +3634,10 @@ function fitChat(){
   const cs=getComputedStyle(ov);
   const bottom=parseFloat(cs.bottom)||0;
   const avail=window.innerHeight/z;
-  const h=Math.max(230,Math.min(700,avail-bottom-14));
+  const topGap=76; // sisakan ruang untuk bilah atas agar tombol A+ tetap terlihat
+  const h=Math.max(230,Math.min(700,avail-bottom-topGap));
   ov.style.height=Math.round(h)+'px';
-  ov.style.maxHeight=Math.round(Math.max(230,avail-10))+'px';
+  ov.style.maxHeight=Math.round(Math.max(230,avail-topGap))+'px';
   ov.style.top='auto';
 }
 function chatOpen(){
