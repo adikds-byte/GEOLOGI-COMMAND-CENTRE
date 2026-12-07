@@ -169,8 +169,12 @@ ul.cl li b{color:var(--ink)}
   background:radial-gradient(900px 700px at 50% 42%,#08202f,#030a12 70%,#01060b);
   transition:opacity .75s ease, visibility .75s}
 #bootOv.gone{opacity:0;visibility:hidden;pointer-events:none}
-#bootIn{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px;text-align:center}
-#bootGlobe{width:min(46vmin,360px);height:min(46vmin,360px);display:block;filter:drop-shadow(0 0 42px rgba(56,189,248,.35))}
+#bootIn{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:22px 24px;text-align:center;border-radius:24px;
+  background:radial-gradient(120% 130% at 50% 45%,rgba(3,12,20,.62),rgba(3,12,20,.28) 62%,transparent 78%);
+  backdrop-filter:blur(2px);max-width:min(760px,94vw)}
+#bootGlobe{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;display:block;pointer-events:none;
+  filter:drop-shadow(0 0 60px rgba(56,189,248,.25))}
 .bootKicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.32em;color:var(--cyan);margin-top:6px}
 .bootTitle{font-size:clamp(19px,3.4vw,30px);font-weight:900;letter-spacing:-.01em;margin:2px 0 0}
 .bootClock{font-family:var(--mono);font-size:clamp(40px,9vw,72px);font-weight:800;letter-spacing:-.02em;line-height:1;
@@ -189,8 +193,10 @@ ul.cl li b{color:var(--ink)}
 #ssOv{position:fixed;inset:0;z-index:98000;display:none;overflow:hidden;
   background:radial-gradient(1100px 800px at 50% 45%,#061a28,#02070d 72%,#000)}
 #ssOv.on{display:block}
-#ssGlobe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(72vmin,620px);height:min(72vmin,620px);opacity:.95}
-#ssVeil{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 30%,rgba(2,7,13,.55) 78%,rgba(2,7,13,.9))}
+#ssGlobe{position:fixed;inset:0;width:100vw;height:100vh;opacity:.96;pointer-events:none}
+#ssVeil{position:absolute;inset:0;background:
+  radial-gradient(circle at 50% 42%,rgba(2,7,13,0) 34%,rgba(2,7,13,.42) 70%,rgba(2,7,13,.86) 100%),
+  linear-gradient(180deg,rgba(2,7,13,.5),transparent 26%,transparent 66%,rgba(2,7,13,.72))}
 .ssIn{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(14px,3vh,34px)}
 .ssTop{text-align:center}
 .ssKicker{font-family:var(--mono);font-size:9px;letter-spacing:.3em;color:var(--cyan)}
@@ -219,8 +225,8 @@ ul.cl li b{color:var(--ink)}
 .heroDates{display:flex;flex-direction:column;gap:1px;padding-bottom:3px}
 .heroDates b{font-size:12.5px;color:var(--ink);font-weight:700}
 .heroDates span{font-size:11px;color:var(--amber);font-family:var(--mono)}
-#dashGlobeBg{position:absolute;right:0;top:-30px;width:min(520px,42vw);height:min(520px,42vw);opacity:.22;pointer-events:none;z-index:0;
-  mask-image:radial-gradient(circle at 60% 40%,#000 45%,transparent 72%)}
+#dashGlobeBg{position:fixed;inset:0;width:100vw;height:100vh;opacity:.5;pointer-events:none;z-index:0;
+  mask-image:radial-gradient(circle at 50% 42%,#000 52%,transparent 86%)}
 #tab-dash{position:relative;overflow:hidden}
 #tab-dash>.grid,#tab-dash>.card,#tab-dash>.hero{position:relative;z-index:1}
 
@@ -371,7 +377,7 @@ body.noscroll{overflow:hidden}
 /* ================= FAB DOCK (CHAT + MUSIC) ================= */
 #fabDock{position:fixed;right:16px;bottom:88px;z-index:8500;display:flex;flex-direction:column;align-items:center;gap:10px;
   transition:transform .3s cubic-bezier(.2,.8,.3,1)}
-#fabDock #chatFab,#fabDock #musicFab{position:relative;right:auto;bottom:auto;margin:0;width:56px;height:56px;transition:.26s cubic-bezier(.2,.8,.3,1)}
+#fabDock #chatFab,#fabDock #musicFab,#fabDock #ssFab{position:relative;right:auto;bottom:auto;margin:0;width:56px;height:56px;transition:.26s cubic-bezier(.2,.8,.3,1)}
 #fabDock #musicFab svg{width:24px;height:24px}
 #fabDock #musicFab .lbl{display:none}
 #fabDock #chatFab svg{width:25px;height:25px}
@@ -380,13 +386,13 @@ body.noscroll{overflow:hidden}
   box-shadow:0 6px 18px rgba(0,0,0,.45);transition:.22s}
 #fabToggle svg{width:16px;height:16px;transition:transform .28s}
 #fabToggle:hover{background:rgba(56,189,248,.24);color:#fff;border-color:rgba(125,211,252,.55)}
-#fabDock.hid #chatFab,#fabDock.hid #musicFab{opacity:0;transform:scale(.35) translateY(22px);pointer-events:none}
+#fabDock.hid #chatFab,#fabDock.hid #musicFab,#fabDock.hid #ssFab{opacity:0;transform:scale(.35) translateY(22px);pointer-events:none}
 #fabDock.hid #fabToggle{background:rgba(245,158,11,.22);border-color:rgba(245,158,11,.5);color:#fbbf24}
 #fabDock.hid #fabToggle svg{transform:rotate(180deg)}
 #fabDock.hid{gap:0}
 @media(max-width:640px){
   #fabDock{right:12px;bottom:74px;gap:8px}
-  #fabDock #chatFab,#fabDock #musicFab{width:50px;height:50px}
+  #fabDock #chatFab,#fabDock #musicFab,#fabDock #ssFab{width:50px;height:50px}
   #fabToggle{width:32px;height:20px}
 }
 
@@ -594,6 +600,45 @@ body.noscroll{overflow:hidden}
   .ahCard{padding:16px 14px 13px}
 }
 
+/* ================= TOMBOL SCREENSAVER MELAYANG ================= */
+#ssFab{border-radius:50%;cursor:pointer;display:grid;place-items:center;border:1px solid rgba(56,189,248,.45);
+  background:radial-gradient(circle at 32% 28%,#0e7490,#071a2a 72%);color:#cffafe;
+  box-shadow:0 14px 38px rgba(0,0,0,.55),0 0 22px rgba(34,211,238,.32)}
+#ssFab svg{width:25px;height:25px;animation:ssSpin 14s linear infinite}
+@keyframes ssSpin{to{transform:rotate(360deg)}}
+#ssFab:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 30px rgba(34,211,238,.55)}
+#ssFab:active{transform:scale(.94)}
+@media(max-width:520px){#ssFab svg{width:22px;height:22px}}
+
+/* ================= RAPI DI PONSEL & TABLET ================= */
+@media(max-width:900px){
+  .heroIn{padding:16px 14px;gap:12px}
+  .heroT{font-size:clamp(20px,4.6vw,28px);line-height:1.14}
+  .heroS{font-size:12.4px}
+  #bootIn{padding:18px 16px;max-width:94vw}
+  .bootClock{font-size:clamp(38px,11vw,58px)}
+  .bootTitle{font-size:clamp(17px,4.6vw,24px)}
+  .ssIn{padding:14px 12px}
+  .ssClock{font-size:clamp(38px,11vw,64px)}
+  .ssQuote{max-width:94vw;padding:13px 15px;max-height:52vh;overflow:auto}
+  .ssQar{font-size:clamp(15px,4vw,20px);line-height:1.75}
+  .ssQtext{font-size:clamp(12.5px,3.4vw,16px)}
+}
+@media(max-width:640px){
+  #bootOv{place-items:center}
+  #bootIn{gap:4px;padding:16px 14px}
+  .bootBar{width:min(300px,78vw);margin-top:12px}
+  .bootSkip{font-size:8.4px}
+  .ssQsrc{font-size:9.5px}
+  #chatOv{right:8px;left:8px;width:auto}
+}
+
+/* hero lebih tembus pandang agar Bumi 3D latar terlihat di dasbor */
+.hero{background:linear-gradient(120deg,rgba(8,32,48,.76),rgba(5,20,32,.88) 45%,rgba(10,28,46,.76))!important;
+  backdrop-filter:blur(2px)}
+#tab-dash .card{background:linear-gradient(165deg,rgba(12,36,54,.82),rgba(6,20,32,.9))}
+.wrap{position:relative;z-index:1}
+
 </style>
 </head>
 <body>
@@ -601,8 +646,8 @@ body.noscroll{overflow:hidden}
 <!-- ================= BOOT 3D BUMI ================= -->
 <div id="bootOv">
   <canvas id="bootStars"></canvas>
+  <canvas id="bootGlobe" data-fit="1.45" data-dy="-0.03"></canvas>
   <div id="bootIn">
-    <canvas id="bootGlobe" width="360" height="360"></canvas>
     <div class="bootKicker">PT BUMI SUKSESINDO &middot; TUJUH BUKIT OPERATION</div>
     <div class="bootTitle">GEOLOGI <span class="grad">COMMAND CENTRE</span></div>
     <div class="bootClock" id="bootClock">--:--:--</div>
@@ -618,7 +663,7 @@ body.noscroll{overflow:hidden}
 
 <!-- ================= SCREENSAVER ================= -->
 <div id="ssOv" aria-hidden="true">
-  <canvas id="ssGlobe"></canvas>
+  <canvas id="ssGlobe" data-fit="1.32" data-dy="-0.02"></canvas>
   <div id="ssVeil"></div>
   <div class="ssIn">
     <div class="ssTop">
@@ -691,11 +736,12 @@ body.noscroll{overflow:hidden}
   </div>
 </nav>
 
+<canvas id="dashGlobeBg" data-fit="1.22" data-dy="0.02" aria-hidden="true"></canvas>
+
 <div class="wrap">
 
 <!-- ================= 01 DASBOR ================= -->
 <section class="tab on" id="tab-dash">
-  <canvas id="dashGlobeBg" width="520" height="520"></canvas>
   <div class="hero">
     <div class="heroIn">
       <div class="heroL">
@@ -716,7 +762,6 @@ body.noscroll{overflow:hidden}
           <span class="pill v">9 temuan &middot; 9 rekomendasi</span>
         </div>
       </div>
-      <div class="heroR"><canvas class="heroGlobe" id="dashGlobe" width="240" height="240"></canvas></div>
     </div>
   </div>
 
@@ -997,6 +1042,13 @@ body.noscroll{overflow:hidden}
           data-tip="<b>Chatbot pintar</b> menjelaskan laporan geologi, peta, dan konstruksi. Ketuk untuk membuka panel percakapan.">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.3 9.3 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 11h8M8 14.5h5"/></svg>
     <span class="cnt" id="chatFabCnt">0</span>
+  </button>
+  <button id="ssFab" type="button" aria-label="Screensaver Bumi 3D"
+          data-tip="<b>Screensaver Bumi 3D</b><br>Membuka layar penuh berisi jam, tanggal Masehi dan Hijriyah, kata bijak, motivasi dan doa. Tekan Esc atau tombol Tutup untuk keluar.">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.2"/><ellipse cx="12" cy="12" rx="8.2" ry="3.4" transform="rotate(-24 12 12)"/>
+      <path d="M6.4 7.6c2.1 1.5 3.5 3.5 4.2 5.9"/><circle cx="16.8" cy="8.2" r="1.1" fill="currentColor" stroke="none"/>
+    </svg>
   </button>
 </div>
 <div id="chatOv" aria-hidden="true">
@@ -2023,7 +2075,24 @@ const KB = [
  saran:['Simpan daftar setelah menambahkan berkas lokal agar lagu tidak perlu dipilih ulang setiap membuka aplikasi.',
         'Bila lirik tidak ditemukan, tulis judul disertai nama artis pada kotak Cari, atau tempel lirik sendiri lewat tombol Lokal.'],
  ris:'Penyimpanan berkas lokal memakai kuota peramban; berkas berukuran sangat besar dapat ditolak. Lirik berasal dari basis data publik sehingga kelengkapan dan hak ciptanya mengikuti sumber tersebut, bukan bagian dari laporan geologi.',
- kes:'Play Music kini berfungsi sebagai pemutar lengkap: daftar tersimpan termasuk berkas lokal, lirik otomatis berwarna yang bergerak mengikuti lagu, dan panggung animasi dengan orang berjalan, simbol nada, serta equalizer.'}
+ kes:'Play Music kini berfungsi sebagai pemutar lengkap: daftar tersimpan termasuk berkas lokal, lirik otomatis berwarna yang bergerak mengikuti lagu, dan panggung animasi dengan orang berjalan, simbol nada, serta equalizer.'},
+{id:'bumi3d', keys:['screensaver','screen saver','bumi 3d','bumi','globe','loading','boot','latar','layar penuh','kata bijak','doa','motivasi','animasi bumi','peta dunia'], tag:'FITUR',
+ t:'Bumi 3D Layar Penuh: Loading, Latar Dasbor, dan Screensaver',
+ sum:'Bumi tiga dimensi tampil penuh memenuhi layar pada tiga tempat: layar muat (loading), latar dasbor, dan screensaver. Tidak ada lagi bola kecil di dalam kotak.',
+ det:['Saat aplikasi dibuka, bola bumi tiga dimensi digambar memenuhi seluruh layar dengan garis tepi planet yang melewati batas layar, sementara jam, tanggal Masehi dan Hijriyah, judul, bar kemajuan, dan status pemuatan diletakkan di atasnya dalam panel gelap tipis agar tetap terbaca. Bumi berputar pelan dan awan bergerak lebih cepat.',
+      'Di dasbor, bumi menjadi latar penuh layar di belakang kartu-kartu laporan. Kartu dan panel hero dibuat sedikit tembus pandang sehingga planet terlihat di sela-sela kartu tanpa mengganggu keterbacaan angka. Latar ini hanya digambar ketika tab Dasbor aktif, dan dibersihkan otomatis saat berpindah tab agar tidak tertinggal di halaman lain.',
+      'Screensaver memakai bumi yang sama dalam ukuran paling besar, dengan lapisan gradasi gelap di tepi layar supaya jam besar, tanggal Masehi dan Hijriyah, serta kartu kata bijak, motivasi, dan doa tetap tajam. Tombol melayang berbentuk planet di dock kanan bawah membuka screensaver kapan saja, dan tombol Esc atau Tutup mengeluarkannya.',
+      'Mesin gambar memakai satu renderer tiga dimensi di luar layar yang hasilnya disalin ke tiap kanvas sasaran, sehingga tiga tampilan bumi berbagi beban yang sama. Ukuran kanvas mengikuti layar dan diperbarui saat jendela diubah ukuran atau ponsel diputar.'],
+ met:[{l:'Layar loading',v:'100',u:'% layar',p:100,c:'#38bdf8'},{l:'Latar dasbor',v:'100',u:'% layar',p:100,c:'#10b981'},
+      {l:'Screensaver',v:'100',u:'% layar',p:100,c:'#a78bfa'},{l:'Tombol melayang',v:'1',u:'planet',p:100,c:'#f59e0b'}],
+ vis:{type:'bars',rows:[{l:'Loading penuh layar',v:100,max:100,c:'#38bdf8',note:'bukan dalam kotak'},
+      {l:'Latar dasbor penuh',v:100,max:100,c:'#10b981',note:'tembus pandang'},
+      {l:'Screensaver penuh',v:100,max:100,c:'#a78bfa',note:'jam + doa'},
+      {l:'Tombol screensaver di dock',v:100,max:100,c:'#f59e0b',note:'di bawah chatbot'}]},
+ saran:['Bila komputer terasa berat saat membuka dasbor, tutup tab lain atau pakai ponsel; bumi latar otomatis berhenti digambar ketika tab Dasbor tidak aktif.',
+        'Untuk tampilan layar penuh tanpa gangguan, buka screensaver lewat tombol planet di dock lalu tekan Esc saat akan kembali bekerja.'],
+ ris:'Ketiga tampilan memakai tekstur prosedural yang dibuat di peramban, dengan tekstur satelit dari jaringan bila tersedia. Bila perangkat tidak mendukung WebGL, dipakai gambar bumi dua dimensi sederhana dengan ukuran layar yang sama.',
+ kes:'Bumi tiga dimensi kini menjadi latar yang memenuhi layar pada loading, dasbor, dan screensaver, dengan tombol planet di dock untuk membukanya kapan saja.'}
 ];
 
 /* topik umum bila di luar KB */
@@ -3466,9 +3535,21 @@ async function wikiAnswer(q){
     <div style="margin-top:6px"><a href="${data.content_urls?.desktop?.page||'#'}" target="_blank" rel="noopener" class="pill c" style="text-decoration:none;font-size:9.5px;padding:3px 8px">Buka artikel lengkap &#8599;</a></div>`;
 }
 
+function fitChat(){
+  const ov=document.getElementById('chatOv'); if(!ov) return;
+  const z=parseFloat(document.documentElement.style.zoom)||1;
+  const cs=getComputedStyle(ov);
+  const bottom=parseFloat(cs.bottom)||0;
+  const avail=window.innerHeight/z;
+  const h=Math.max(230,Math.min(700,avail-bottom-14));
+  ov.style.height=Math.round(h)+'px';
+  ov.style.maxHeight=Math.round(Math.max(230,avail-10))+'px';
+  ov.style.top='auto';
+}
 function chatOpen(){
   const ov=$('#chatOv'); if(!ov) return;
   ov.classList.add('on'); ov.setAttribute('aria-hidden','false');
+  fitChat();
   const root=ov.querySelector('.chatWrap'); chatBind(root);
   CHAT.unread=0; const c=$('#chatFabCnt'); if(c) c.classList.remove('on');
   setTimeout(()=>{ const i=ov.querySelector('.chatIn'); if(i) i.focus(); const l=ov.querySelector('.chatLog'); if(l) l.scrollTop=l.scrollHeight; },140);
@@ -4219,14 +4300,21 @@ function globeFallback(){
 function globeTargets(){
   return [
     {id:'bootGlobe',on:()=>$('#bootOv')&&!$('#bootOv').classList.contains('gone')},
-    {id:'dashGlobe',on:()=>$('#tab-dash')&&$('#tab-dash').classList.contains('on')},
-    {id:'dashGlobeBg',on:()=>$('#tab-dash')&&$('#tab-dash').classList.contains('on')},
+    {id:'dashGlobeBg',on:()=>$('#tab-dash')&&$('#tab-dash').classList.contains('on')&&!$('#ssOv')?.classList.contains('on')},
     {id:'ssGlobe',on:()=>$('#ssOv')&&$('#ssOv').classList.contains('on')},
     {id:'devGlobe',on:()=>$('#devOv')&&$('#devOv').classList.contains('on')}
   ];
 }
+function globeSizes(){
+  const w=Math.max(2,window.innerWidth), h=Math.max(2,window.innerHeight);
+  ['bootGlobe','dashGlobeBg','ssGlobe'].forEach(id=>{
+    const c=document.getElementById(id); if(!c) return;
+    if(c.width!==w||c.height!==h){ c.width=w; c.height=h; }
+  });
+}
 function globeLoop(ts){
   if(!G.running) return;
+  G.f=(G.f||0)+1;
   const dt=Math.min(64,ts-(G.last||ts)); G.last=ts;
   const anyVisible=globeTargets().some(t=>{const el=document.getElementById(t.id);return el&&t.on();});
   if(anyVisible){
@@ -4237,18 +4325,31 @@ function globeLoop(ts){
     globeTargets().forEach(t=>{
       if(!t.on()) return;
       const el=document.getElementById(t.id); if(!el) return;
+      if(t.id==='dashGlobeBg' && G.f%2) return; // latar dasbor cukup 30 bingkai/detik
       const ctx=el.__c2d||(el.__c2d=el.getContext('2d'));
       const w=el.width, h=el.height;
+      if(el.__fit===undefined){ el.__fit=parseFloat(el.dataset.fit||'1')||1; el.__dy=parseFloat(el.dataset.dy||'0')||0; }
+      const d=Math.min(w,h)*el.__fit;
+      const dx=(w-d)/2, dy=(h-d)/2+el.__dy*h;
       ctx.clearRect(0,0,w,h);
-      ctx.drawImage(G.renderer.domElement,0,0,w,h);
+      ctx.drawImage(G.renderer.domElement,dx,dy,d,d);
+      el.__painted=true;
     });
+
+  }
+  // bersihkan latar dasbor saat tab lain aktif agar tidak tertinggal
+  const db=document.getElementById('dashGlobeBg');
+  if(db&&db.__painted&&!($('#tab-dash')&&$('#tab-dash').classList.contains('on'))){
+    const c2=db.__c2d||(db.__c2d=db.getContext('2d'));
+    c2.clearRect(0,0,db.width,db.height); db.__painted=false;
   }
   requestAnimationFrame(globeLoop);
 }
 function globeLoopFallback(){
   const draw=(el)=>{
     const ctx=el.__c2d||(el.__c2d=el.getContext('2d'));
-    const w=el.width,h=el.height,cx=w/2,cy=h/2,r=Math.min(w,h)*0.44,t=performance.now()/1000;
+    if(el.__fit===undefined){ el.__fit=parseFloat(el.dataset.fit||'1')||1; el.__dy=parseFloat(el.dataset.dy||'0')||0; }
+    const w=el.width,h=el.height,cx=w/2,cy=h/2+el.__dy*h,r=Math.min(w,h)*0.44*el.__fit,t=performance.now()/1000;
     ctx.clearRect(0,0,w,h);
     const g=ctx.createRadialGradient(cx-r*0.35,cy-r*0.4,r*0.1,cx,cy,r);
     g.addColorStop(0,'#2b7fb8'); g.addColorStop(.65,'#0e4f7a'); g.addColorStop(1,'#062338');
@@ -4343,10 +4444,9 @@ function ssClose(manual){
   IDLE=0;
 }
 function ssSize(){
+  globeSizes();
   const c=$('#ssGlobe'); if(!c) return;
-  const s=Math.min(window.innerWidth*0.9,window.innerHeight*0.78,680);
-  c.width=Math.round(s); c.height=Math.round(s);
-  c.style.width=s+'px'; c.style.height=s+'px';
+  c.style.width='100vw'; c.style.height='100vh';
 }
 function ssShow(){
   const q=QUOTES[SS.i%QUOTES.length];
@@ -4482,8 +4582,12 @@ function bgFx(){
 document.addEventListener('DOMContentLoaded',()=>{
   bgFx();
   bootStars();
+  globeSizes();
   bootRun();
   globeInit();
+  // tombol screensaver melayang
+  const ssb=$('#ssFab');
+  if(ssb) ssb.addEventListener('click',()=>{ if(typeof ssOpen==='function') ssOpen(); });
   tickAll(); setInterval(tickAll,1000);
   idleWatch();
 
@@ -4527,6 +4631,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     const l=$('#fontLbl'); if(l) l.textContent=Math.round(z*100)+'%';
     localStorage.setItem('gcc_text_scale',String(z));
     const b=$('#btnFont'); if(b) b.classList.toggle('on',z>1);
+    if(typeof fitChat==='function') setTimeout(fitChat,30);
+    if(typeof globeSizes==='function') setTimeout(globeSizes,30);
   };
   applyFont();
   const bf=$('#btnFont');
@@ -4553,7 +4659,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('#ssPrev').addEventListener('click',()=>{ SS.i=(SS.i-1+QUOTES.length)%QUOTES.length; SS.left=9000; ssShow(); });
   $('#ssPause').addEventListener('click',()=>{ SS.paused=!SS.paused; $('#ssPause').textContent=SS.paused?'Lanjut':'Jeda'; });
   $('#ssOv').addEventListener('click',e=>{ if(e.target.id==='ssOv'||e.target.id==='ssVeil') ssClose(); });
-  window.addEventListener('resize',()=>{ ssSize(); bootStars(); });
+  window.addEventListener('resize',()=>{ ssSize(); bootStars(); if(typeof globeSizes==='function') globeSizes(); if(typeof fitChat==='function') fitChat(); });
+  window.addEventListener('orientationchange',()=>{ setTimeout(()=>{ if(typeof globeSizes==='function') globeSizes(); if(typeof fitChat==='function') fitChat(); },260); });
 
   // programmer
   const openDev=()=>{ const d=$('#devOv'); if(d) d.classList.add('on'); if(typeof devWalkInit==='function') devWalkInit(); const v=document.getElementById('devWalkVid'); if(v&&v.paused) v.play().catch(()=>{}); };
