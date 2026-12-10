@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>GEOLOGI COMMAND CENTRE PRO v2.1 — Laporan Teknis Geologi Bendungan No. 5 &amp; 6A, Tujuh Bukit</title>
+<title>GEOLOGI COMMAND CENTRE PRO v5.1 — Laporan Teknis Geologi, Evaluasi Progres Konstruksi Bendungan No. 5 &amp; 6A, Tujuh Bukit</title>
 <meta name="description" content="Aplikasi penjelas Laporan Teknis Geologi Bendungan No. 5 dan No. 6A, Tujuh Bukit – PT Bumi Suksesindo: boot dan screensaver 3D Bumi dengan tanggal Masehi dan Hijriyah, peta titik bor dan SPT, workflow, metrik, risalah, saran, kesimpulan, ekspor Word, chatbot pintar mengapung, dan Play Music." />
 <meta name="theme-color" content="#04101c" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304101c'/%3E%3Cpath d='M8 44 L20 26 L30 36 L40 18 L56 44 Z' fill='%2310b981' opacity='0.9'/%3E%3Ccircle cx='46' cy='16' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
@@ -1266,6 +1266,134 @@ body.noscroll{overflow:hidden}
 .slBadge.ok{background:rgba(16,185,129,.18);color:#34d399;border:1px solid rgba(16,185,129,.4)}
 .slBadge.no{background:rgba(251,113,133,.16);color:#fb7185;border:1px solid rgba(251,113,133,.4)}
 
+/* ================= v5.0: perbaikan dasbor, jam berwarna, FAB sejajar, tab Evaluasi ================= */
+
+/* ---- 1. HERO tanpa judul ganda: judul aplikasi sudah di header, hero menjadi panel status laporan ---- */
+.hero .heroT{display:none!important}
+.hero .heroIn{padding:18px 20px}
+.hero .heroS{margin-top:2px;max-width:78ch;font-size:13px}
+.hero .heroL .chip{margin-bottom:2px}
+.heroLead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.heroLead .hl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mut)}
+@media(max-width:640px){.heroLead{gap:4px 8px}.heroLead .hl{font-size:8.6px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hero .heroIn{padding:14px 14px}.hero .heroS{font-size:12px}}
+
+/* ---- 2. Jam dan tanggal header: animasi warna ---- */
+#hClock{position:relative;padding:5px 12px 5px 12px;border-radius:12px;isolation:isolate;
+  background:linear-gradient(150deg,rgba(3,14,24,.92),rgba(6,24,38,.92));
+  border:1px solid rgba(56,189,248,.28);min-width:168px}
+#hClock:before{content:"";position:absolute;inset:-1px;border-radius:13px;padding:1px;z-index:-1;
+  background:conic-gradient(from var(--hca,0deg),#22d3ee,#10b981,#fbbf24,#fb7185,#a78bfa,#22d3ee);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:.9;animation:hcSpin 6s linear infinite}
+@property --hca{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes hcSpin{to{--hca:360deg}}
+#hClock b{background:linear-gradient(92deg,#67e8f9 0%,#ffffff 28%,#fde68a 52%,#6ee7b7 76%,#67e8f9 100%);background-size:240% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:hcFlow 5s linear infinite;letter-spacing:.04em;font-size:14.5px;font-weight:800;
+  filter:drop-shadow(0 0 6px rgba(34,211,238,.45))}
+@keyframes hcFlow{0%{background-position:0% 0}100%{background-position:240% 0}}
+#hClock i{background:linear-gradient(90deg,#fcd34d,#fb923c,#f472b6,#a78bfa,#38bdf8,#fcd34d);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:hcFlow2 7s linear infinite;font-weight:700;font-size:9.6px;letter-spacing:.03em}
+@keyframes hcFlow2{0%{background-position:0% 0}100%{background-position:300% 0}}
+#hClock.tick b{animation:hcFlow 5s linear infinite,hcPop .28s ease-out}
+@keyframes hcPop{0%{transform:scale(1.045)}100%{transform:scale(1)}}
+@media(max-width:760px){#hClock{min-width:0;padding:4px 8px}#hClock b{font-size:12.5px}#hClock i{font-size:8.4px}}
+@media(prefers-reduced-motion:reduce){#hClock:before,#hClock b,#hClock i{animation:none}}
+html:not(.dark) #hClock b,body.light #hClock b{filter:none}
+
+/* ---- 3. Dock tombol melayang: Play Music SEJAJAR di samping chatbot ---- */
+#fabDock{flex-direction:column;align-items:flex-end;gap:10px}
+#fabDock .fabRow{display:flex;flex-direction:row;align-items:center;gap:10px}
+#fabDock .fabRow>button{flex:0 0 auto}
+#fabDock #musicFab .lbl{display:block;position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);font-size:7.5px;letter-spacing:.14em;white-space:nowrap}
+#fabDock #musicFab.playing{animation:fabBeat 1.2s ease-in-out infinite}
+@keyframes fabBeat{0%,100%{box-shadow:0 0 0 2px rgba(16,185,129,.4),0 0 24px rgba(16,185,129,.5)}50%{box-shadow:0 0 0 3px rgba(16,185,129,.7),0 0 40px rgba(16,185,129,.85)}}
+#fabDock.hid .fabRow>button{opacity:0;transform:scale(.35) translateY(22px);pointer-events:none}
+#fabDock.hid .fabRow{gap:0}
+@media(max-width:520px){#fabDock .fabRow{gap:8px}}
+
+/* ---- 4. Mini player: tombol X menutup mini tanpa menghentikan musik ---- */
+#mpMini #mpMiniClose{color:var(--mut);font-size:15px;line-height:1;padding:2px 5px;border-radius:6px}
+#mpMini #mpMiniClose:hover{background:rgba(251,113,133,.18);color:#fecdd3}
+
+/* ---- 5. Tab 12 EVALUASI ---- */
+#evRoot{display:block}
+.evTitle{margin:10px 0 6px;font-size:clamp(20px,2.6vw,28px);font-weight:900;letter-spacing:-.02em;
+  background:linear-gradient(92deg,#67e8f9,#10b981 45%,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.evCard{min-width:0}
+.evChart{min-width:0;overflow:hidden}
+.evLeg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.evNote{font-size:10.8px;margin-top:8px;line-height:1.45}
+.evT td.num,.evT th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.evT td.num{font-family:var(--mono)}
+.evT td:last-child,.evT th:last-child{text-align:left}
+.evBars{display:flex;flex-direction:column;gap:11px}
+.evBarH{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink2)}
+.evBarH b{font-family:var(--mono);color:var(--ink)}
+.evTrack{height:8px;border-radius:5px;background:rgba(56,189,248,.1);overflow:hidden;margin:4px 0 2px;border:1px solid rgba(56,189,248,.12)}
+.evTrack i{display:block;height:100%;border-radius:5px;box-shadow:0 0 10px currentColor;animation:evGrow 1s cubic-bezier(.2,.8,.3,1) both}
+@keyframes evGrow{from{width:0!important}}
+.evBarF{font-size:10px;color:var(--mut);font-family:var(--mono)}
+.evBarF em{font-style:normal;color:var(--cyan);margin-left:6px}
+.evRiskGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.evRisk{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:rgba(6,20,32,.6);border-left:3px solid var(--amber)}
+.evRisk.hi{border-left-color:var(--rose)}
+.evRisk b{display:block;font-size:12.2px;margin:6px 0 4px;color:var(--ink);line-height:1.35}
+.evRisk p{margin:0;font-size:11.4px;color:var(--ink2);line-height:1.5}
+.evRiskT{display:flex;gap:6px;flex-wrap:wrap}
+.evAnaI{padding:10px 0;border-bottom:1px dashed rgba(56,189,248,.14)}
+.evAnaI:last-child{border-bottom:none}
+.evAnaI h4{margin:0 0 4px;font-size:12.6px;color:var(--cyan)}
+.evAnaI p{margin:0;font-size:12.2px;color:var(--ink2);line-height:1.6}
+.evAnaI p b{color:var(--ink)}
+.evRis p{margin:0 0 10px;padding-left:34px;position:relative;font-size:12.4px;color:var(--ink2);line-height:1.65}
+.evNo{position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(56,189,248,.16);color:var(--cyan);font-family:var(--mono);font-size:11px}
+.evSaran{display:flex;flex-direction:column;gap:9px}
+.evS{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(6,20,32,.55)}
+.evS.P1{border-left:3px solid var(--rose)}.evS.P2{border-left:3px solid var(--amber)}.evS.P3{border-left:3px solid var(--cyan)}
+.evS b{font-size:12.4px;color:var(--ink)}
+.evS p{margin:3px 0 0;font-size:11.8px;color:var(--ink2);line-height:1.55}
+.evKes{border-color:rgba(16,185,129,.4)}
+.evKes .cl li{font-size:12.8px;line-height:1.55}
+.evAct{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:720px){.evT{font-size:10.5px}.evRiskGrid{grid-template-columns:1fr}.evRis p{padding-left:30px}}
+
+/* teks kecil minimum agar terbaca */
+.evBarF,.evNote,.kpi .l{font-size:max(10px,.62rem)}
+.evT th{font-size:10px}
+@media(max-width:640px){.evT td,.evT th{padding:6px 7px}.evLeg span{font-size:10.5px!important}}
+
+/* ---- 6. Bumi 3D penuh + kontrol zoom (v5.1) ---- */
+#bootGlobe,#ssGlobe{filter:drop-shadow(0 0 46px rgba(56,189,248,.22))}
+.gzCtl{position:absolute;right:16px;bottom:16px;z-index:9;display:flex;align-items:center;gap:4px;
+  padding:5px;border-radius:14px;background:rgba(3,14,24,.72);border:1px solid rgba(56,189,248,.34);
+  backdrop-filter:blur(8px);box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.gzCtl .gzBtn{min-width:30px;height:30px;padding:0 7px;border-radius:9px;cursor:pointer;
+  border:1px solid rgba(56,189,248,.22);background:rgba(8,28,44,.85);color:#bfe6ff;
+  font-family:var(--mono);font-size:14px;font-weight:700;line-height:1;display:grid;place-items:center;
+  transition:.16s}
+.gzCtl .gzBtn:hover{background:rgba(56,189,248,.24);color:#fff;border-color:rgba(125,211,252,.6)}
+.gzCtl .gzBtn:active{transform:scale(.94)}
+.gzCtl .gzPct{min-width:52px;font-size:10.5px;letter-spacing:.02em;color:#7dd3fc}
+.gzHint{position:absolute;left:50%;bottom:66px;transform:translateX(-50%) translateY(6px);z-index:9;
+  padding:7px 14px;border-radius:999px;background:rgba(3,14,24,.82);border:1px solid rgba(56,189,248,.4);
+  color:#a5f3fc;font-family:var(--mono);font-size:10px;letter-spacing:.08em;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.gzHint.on{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ponsel: kontrol zoom ditumpuk vertikal di tepi kanan, di atas deretan tombol screensaver */
+@media(max-width:640px){
+  .gzCtl{flex-direction:column;right:8px;bottom:96px;padding:4px;gap:3px}
+  .gzCtl .gzBtn{min-width:27px;height:27px;font-size:13px}
+  .gzCtl .gzPct{min-width:44px;height:22px;font-size:9px}
+  .gzHint{bottom:206px;font-size:9px;padding:5px 10px;max-width:86vw}
+}
+@media(max-width:520px){.gzHint{font-size:8.6px;letter-spacing:.04em}}
+
+/* ponsel: glow lebih tipis agar tidak menyentuh tepi layar */
+@media(max-width:640px){#bootGlobe,#ssGlobe{filter:drop-shadow(0 0 24px rgba(56,189,248,.18))}}
+
 </style>
 </head>
 <body>
@@ -1273,7 +1401,7 @@ body.noscroll{overflow:hidden}
 <!-- ================= BOOT 3D BUMI ================= -->
 <div id="bootOv">
   <canvas id="bootStars"></canvas>
-  <canvas id="bootGlobe" data-fit="1.45" data-dy="-0.03"></canvas>
+  <canvas id="bootGlobe" data-fit="1.05" data-dy="0"></canvas>
   <div id="bootIn">
     <div class="bootKicker">PT BUMI SUKSESINDO &middot; TUJUH BUKIT OPERATION</div>
     <div class="bootTitle">GEOLOGI <span class="grad">COMMAND CENTRE</span></div>
@@ -1290,7 +1418,7 @@ body.noscroll{overflow:hidden}
 
 <!-- ================= SCREENSAVER ================= -->
 <div id="ssOv" aria-hidden="true">
-  <canvas id="ssGlobe" data-fit="1.32" data-dy="-0.02"></canvas>
+  <canvas id="ssGlobe" data-fit="1.05" data-dy="0"></canvas>
   <div id="ssVeil"></div>
   <div class="ssIn">
     <div class="ssTop">
@@ -1324,7 +1452,7 @@ body.noscroll{overflow:hidden}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20"/><path d="M3 19 9 8l4 6 3-4 5 9"/><circle cx="18" cy="5" r="2.2"/></svg>
       </div>
       <div style="min-width:0">
-        <div class="bname">GEOLOGI <span class="grad">COMMAND CENTRE</span> <span class="mono" style="font-size:9px;color:var(--amber)">v2.1</span></div>
+        <div class="bname">GEOLOGI <span class="grad">COMMAND CENTRE</span> <span class="mono" style="font-size:9px;color:var(--amber)">v5.1</span></div>
         <div class="bsub">Laporan Teknis Geologi &middot; Dam 5 &amp; 6A &middot; Tujuh Bukit &ndash; PT Bumi Suksesindo</div>
       </div>
     </div>
@@ -1361,7 +1489,8 @@ body.noscroll{overflow:hidden}
     <button class="nb" data-tab="word" type="button"><span class="num">08</span>LAPORAN WORD</button>
     <button class="nb" data-tab="kekar" type="button"><span class="num">09</span>STRUKTUR KEKAR<span class="badge"></span></button>
     <button class="nb" data-tab="sl" type="button"><span class="num">10</span>STABILITAS &amp; HEAP LEACH<span class="badge"></span></button>
-    <button class="nb" data-tab="chat" type="button"><span class="num">11</span>CHATBOT AI</button>
+    <button class="nb" data-tab="eval" type="button"><span class="num">11</span>EVALUASI LAPORAN<span class="badge"></span></button>
+    <button class="nb" data-tab="chat" type="button"><span class="num">12</span>CHATBOT AI</button>
   </div>
 </nav>
 
@@ -1374,8 +1503,8 @@ body.noscroll{overflow:hidden}
   <div class="hero">
     <div class="heroIn">
       <div class="heroL">
-        <div class="chip" style="width:max-content"><span class="dot"></span>LAPORAN TEKNIS GEOLOGI &middot; REV. 00 &middot; DESEMBER 2026</div>
-        <h1 class="heroT">Geologi <span class="grad">Bendungan No. 5 &amp; 6A</span></h1>
+        <div class="heroLead"><div class="chip" style="width:max-content"><span class="dot"></span>LAPORAN TEKNIS GEOLOGI &middot; REV. 00 &middot; DESEMBER 2026</div><span class="hl">BENDUNGAN NO. 5 &amp; 6A &middot; PAD C EXTENSION STAGE 1</span></div>
+        <h1 class="heroT" aria-hidden="true">Geologi Bendungan No. 5 &amp; 6A</h1>
         <div class="heroS">Penghapusan fungsi bendungan dan perluasan Heap Leach Pad C Extension &mdash; Bendungan Tujuh Bukit, PT Bumi Suksesindo. Dari penyelidikan terdahulu sampai kondisi aktual setelah penggalian.</div>
         <div class="heroClock">
           <div class="heroTime" id="heroTime">--:--:--</div>
@@ -1789,6 +1918,8 @@ body.noscroll{overflow:hidden}
     <div class="slWordRow"><button type="button" id="slWordBtn">UNDUH LAPORAN WORD</button></div>
   </div>
 </section>
+
+<section class="tab" id="tab-eval"><div id="evRoot"><div class="card"><div class="lead">Memuat evaluasi&hellip;</div></div></div></section>
 
 <section class="tab" id="tab-chat">
   <div class="h2"><span class="tag">AI</span>Chatbot Geologi &mdash; Penjelasan Detail, Visual, dan Sumber<span class="ln"></span></div>
@@ -2281,7 +2412,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
   <button id="mpMiniPrev" type="button" title="Sebelumnya">&#9198;</button>
   <button id="mpMiniPlay" type="button" title="Putar/Jeda">&#9654;</button>
   <button id="mpMiniOpen" type="button" title="Buka">&#9633;</button>
-  <button id="mpMiniStop" type="button" title="Hentikan">&times;</button>
+  <button id="mpMiniStop" type="button" title="Hentikan musik" aria-label="Hentikan musik">&#9632;</button>
+  <button id="mpMiniClose" type="button" title="Tutup mini player (musik tetap diputar)" aria-label="Tutup mini player">&times;</button>
 </div>
 <script>
 /**
@@ -6043,13 +6175,14 @@ function switchTab(name){
   if(name==='titik') renderTitikMapEl();
   if(name==='kekar'&&typeof kkRender==='function') kkRender();
   if(name==='sl'&&typeof slInit==='function') slInit();
+  if(name==='eval'&&typeof evRender==='function') evRender();
 }
 function tickClock(){
   const now=new Date();
   const t=now.toLocaleTimeString('id-ID',{hour12:false,timeZone:'Asia/Jakarta'});
   const d=now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Jakarta'});
   let h=''; try{ h=now.toLocaleDateString('id-ID-u-ca-islamic-umalqura',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Jakarta'}); }catch(e){}
-  const c=$('#hClock'); if(c) c.innerHTML=`<b>${t}</b><i>${d}${h?' &middot; '+h+' H':''} WIB</i>`;
+  const c=$('#hClock'); if(c){ c.innerHTML=`<b>${t}</b><i>${d}${h?' &middot; '+h+' H':''} WIB</i>`; c.classList.remove('tick'); void c.offsetWidth; c.classList.add('tick'); }
 }
 
 function openGuide(){
@@ -7578,7 +7711,7 @@ function globeInit(){
     R.setClearColor(0x000000,0);
     G.renderer=R;
     G.scene=new THREE.Scene();
-    G.camera=new THREE.PerspectiveCamera(36,1,0.1,100); G.camera.position.set(0,0.35,3.15); G.camera.lookAt(0,0,0);
+    G.camera=new THREE.PerspectiveCamera(36,1,0.1,100); G.camera.position.set(0,0.35,3.15).normalize().multiplyScalar(4.12); G.camera.lookAt(0,0,0);
 
     const tex=new THREE.CanvasTexture(earthTexture());
     tex.anisotropy=4;
@@ -7654,7 +7787,7 @@ function globeLoop(ts){
       const ctx=el.__c2d||(el.__c2d=el.getContext('2d'));
       const w=el.width, h=el.height;
       if(el.__fit===undefined){ el.__fit=parseFloat(el.dataset.fit||'1')||1; el.__dy=parseFloat(el.dataset.dy||'0')||0; }
-      const d=Math.min(w,h)*el.__fit;
+      const d=Math.min(w,h)*el.__fit*(window.gZoomOf?window.gZoomOf(el):1);
       const dx=(w-d)/2, dy=(h-d)/2+el.__dy*h;
       ctx.clearRect(0,0,w,h);
       ctx.drawImage(G.renderer.domElement,dx,dy,d,d);
@@ -7674,7 +7807,7 @@ function globeLoopFallback(){
   const draw=(el)=>{
     const ctx=el.__c2d||(el.__c2d=el.getContext('2d'));
     if(el.__fit===undefined){ el.__fit=parseFloat(el.dataset.fit||'1')||1; el.__dy=parseFloat(el.dataset.dy||'0')||0; }
-    const w=el.width,h=el.height,cx=w/2,cy=h/2+el.__dy*h,r=Math.min(w,h)*0.44*el.__fit,t=performance.now()/1000;
+    const w=el.width,h=el.height,cx=w/2,cy=h/2+el.__dy*h,r=Math.min(w,h)*0.44*el.__fit*(window.gZoomOf?window.gZoomOf(el):1),t=performance.now()/1000;
     ctx.clearRect(0,0,w,h);
     const g=ctx.createRadialGradient(cx-r*0.35,cy-r*0.4,r*0.1,cx,cy,r);
     g.addColorStop(0,'#2b7fb8'); g.addColorStop(.65,'#0e4f7a'); g.addColorStop(1,'#062338');
@@ -7936,7 +8069,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   // ---- DOCK MELAYANG: CHAT DI BAWAH, PLAY MUSIC DI ATASNYA, BISA DISEMBUNYIKAN ----
   const dock=$('#fabDock'), mf=$('#musicFab');
-  if(dock&&mf){ dock.insertBefore(mf,$('#chatFab')); mf.addEventListener('click',()=>mpOpen()); }
+  if(dock&&mf){ (function(){ const row=document.createElement('div'); row.className='fabRow'; dock.insertBefore(row,$('#chatFab')); row.appendChild(mf); row.appendChild($('#chatFab')); })(); mf.addEventListener('click',()=>mpOpen()); }
   const tg=$('#fabToggle');
   if(tg&&dock){
     const saved=localStorage.getItem('gcc_fab_hidden')==='1';
@@ -8027,5 +8160,486 @@ document.addEventListener('DOMContentLoaded',()=>{
   mpInit();
   console.log('%cGEOLOGI COMMAND CENTRE PRO v2.0','background:#10b981;color:#04101c;padding:3px 8px;border-radius:6px;font-weight:900');
 });
+</script>
+<script>
+/* ===== EVALUASI LAPORAN MMS (Merdeka Mining Servis) + LAPORAN BULANAN CHS =====
+   Seluruh angka disalin dari laporan yang diunggah. Sumber per periode:
+   W1 29 Jun 2026  501-CPC-WR-2606_29 (31 hal)   W2 27 Jul 2026  501-MGM-WR-2607_26 (19 hal)
+   W3 31 Agu 2026  501-MGM-WR-2608_31 (28 hal)   W4 28 Sep 2026  501-MGM-WR-2609_28 (26 hal)
+   W5 12 Okt 2026  501-MGM-WR-2610_12 (27 hal)   W6 16 Nov 2026  501-MGM-WR-2611_16 (28 hal)
+   B  Laporan Bulanan Desember 2026 interim (03 Des 2026), Bab 1, 3.5, 4, 5, 6.
+   Pasangan [plan, aktual] adalah progres kumulatif PTD dalam persen.                          */
+const EV_PER = [
+  {k:'W1', t:'29 Jun', d:'2026-06-29'},
+  {k:'W2', t:'27 Jul', d:'2026-07-27'},
+  {k:'W3', t:'31 Agu', d:'2026-08-31'},
+  {k:'W4', t:'28 Sep', d:'2026-09-28'},
+  {k:'W5', t:'12 Okt', d:'2026-10-12'},
+  {k:'W6', t:'16 Nov', d:'2026-11-16'}
+];
+/* null = proyek belum / tidak lagi dilaporkan pada periode itu */
+const EV_PROJ = [
+  {id:'par', n:'Perimeter Access Road (PAD C Ext)', c:'#f59e0b',
+   v:[[8.46,14.45],[13.89,24.88],[20.76,32.09],[28.85,36.12],[33.62,40.07],[46.71,47.78]]},
+  {id:'pad', n:'Pad A Extension Stage 2', c:'#38bdf8',
+   v:[[14.54,21.77],[21.20,24.66],[29.57,29.73],[34.14,34.15],[36.50,36.78],[40.94,41.83]]},
+  {id:'pcx', n:'Pad C Extension Stage 1', c:'#10b981',
+   v:[null,null,[3.11,4.61],[6.32,9.80],[8.52,13.22],[13.16,19.21]]},
+  {id:'dam', n:'DAM 1 Filter Buttress', c:'#fb7185',
+   v:[[15.50,20.25],[36.01,38.76],[78.84,79.97],[95.74,93.88],[100.00,97.55],[100.00,98.53]]},
+  {id:'int', n:'Pad C Interlift RL 146', c:'#a78bfa',
+   v:[[65.45,70.78],[83.51,84.23],[100,100],null,null,null]}
+];
+/* Volume / kuantitas aktual terbaru (W6, 16 Nov 2026) */
+const EV_QTY = [
+  {n:'Loading tanah pucuk, unsuitable & Zone C (DAM 6)', a:956425, t:2243769, u:'m³', w:'+51.833 m³ pekan ini'},
+  {n:'Backfill dan pemadatan (DAM 6)', a:418860, t:1308799, u:'m³', w:'+57.639 m³ pekan ini'},
+  {n:'Underdrainage Pad C Ext S1', a:3027, t:7075, u:'m', w:'+177 m pekan ini'},
+  {n:'Mud removal DAM 5 (data MMS)', a:176556, t:435257, u:'m³', w:'+18.824 m³ pekan ini'},
+  {n:'Earthworks Perimeter Access', a:828797, t:1001602, u:'m³', w:'+32.142 m³ pekan ini'},
+  {n:'Sediment pond DAM 3 (loading)', a:31623, t:38856, u:'m³', w:'+9.401 m³ pekan ini'},
+  {n:'Spreading dan pemadatan UG Concentrator', a:1297988, t:1493397, u:'m³', w:'+40.552 m³ pekan ini'},
+  {n:'Loading unsuitable & Zone A/C (Pad A Ext S2)', a:1878791, t:2741572, u:'m³', w:'+20.525 m³ pekan ini'},
+  {n:'Land clearing Western WD', a:67179, t:156067, u:'m²', w:'43 %'}
+];
+/* Mud removal DAM 5: rencana vs aktual mingguan (W4 sampai W6) */
+const EV_DAM5 = {plan:[5200,28200,106568], act:[31064,64632,176556], lab:['28 Sep','12 Okt','16 Nov']};
+/* Progres penimbunan badan bendungan No. 5 dan 6A (Laporan Bulanan Des, Tabel 4.5) */
+const EV_CLOSURE = {
+  target:580000,
+  rows:[
+    {b:'Jul 2026', rit:302,    vol:3814.10,   cum:3814.10,   pct:0.66,  cor:252875.00},
+    {b:'Agu 2026', rit:263,    vol:2337.23,   cum:6151.33,   pct:1.06,  cor:323529.57},
+    {b:'Sep 2026', rit:10446,  vol:140035.33, cum:146186.66, pct:25.20, cor:399243.74},
+    {b:'Okt 2026', rit:15228,  vol:200885.35, cum:347072.01, pct:59.84, cor:403733.88},
+    {b:'Nov 2026', rit:6234,   vol:82705.92,  cum:429777.93, pct:74.10, cor:355158.38},
+    {b:'Des 01-02',rit:437,    vol:5839.35,   cum:435617.28, pct:75.11, cor:36295.88}
+  ]
+};
+/* Tren DAM-1 Filter Buttress: aktual kumulatif mingguan, 29 Mei sampai 13 Nov 2026 */
+const EV_DAM1 = {
+  lab:['29 Mei','5 Jun','12 Jun','19 Jun','26 Jun','3 Jul','10 Jul','17 Jul','24 Jul','31 Jul','7 Agu','14 Agu','21 Agu','28 Agu','4 Sep','11 Sep','18 Sep','25 Sep','2 Okt','9 Okt','16 Okt','23 Okt','30 Okt','6 Nov','13 Nov'],
+  act:[0,1.77,3.30,10.46,19.97,26.55,29.80,32.06,41.92,47.98,60.29,65.89,75.80,79.97,84.72,89.31,91.16,93.88,97.55,97.55,98.16,98.29,98.29,98.29,98.53],
+  pln:[0,0.94,3.90,8.11,15.50,19.21,23.86,27.97,36.01,47.33,56.79,65.15,71.33,78.84,81.03,86.25,91.11,95.74,100,100,100,100,100,100,100]
+};
+/* Register risiko (W6 dibandingkan W2/W4): risiko tren naik atau kritis */
+const EV_RISK = [
+  {r:'Perubahan desain kolam ILS dan PLS: puncak kolam RL +40 lebih tinggi daripada kaki Pad C Ext S1 di RL +38',
+   lv:'Tinggi', tr:'naik', opt:'Opsi 2 disepakati MMS-BSI: kolam buffer/booster dengan pompa. Opsi 1 (pad naik ke RL +42) menambah 888.618 m³ timbunan, 1.219.998 → 2.108.616 m³. LLI harus diterbitkan Nov 2026. Menunggu persetujuan CER.'},
+  {r:'Kompensasi lahan IPPKH OP#4 tertunda',
+   lv:'Tinggi', tr:'naik', opt:'Lahan dibutuhkan 1 Feb 2027. Memakai waste dump eksisting hanya menyangga 2 bulan kerja (25 Mar sampai 31 Mei 2027). Kesiapan stacking Pad C Ext Stg 2 mundur 2 bulan.'},
+  {r:'Relokasi fasilitas B13 terlambat dari target akhir Des 2026',
+   lv:'Tinggi', tr:'tetap', opt:'Mitigasi turun dari "BSI menyusun rencana mitigasi strategis" (W3 sampai W5, 31 Agu sampai 12 Okt) menjadi "BSI memantau pekerjaan pihak lain" (W6), padahal tingkat risiko tetap Tinggi dan tenggat akhir Des 2026 makin dekat.'},
+  {r:'Izin penutupan Dam 6 dan Dam 5 belum terbit',
+   lv:'Sedang', tr:'turun', opt:'Pekerjaan tanah dilanjutkan sambil menunggu surat final; konsultan CHS hadir di lapangan dan melapor ke Balai Bandung. Laporan 31 Agu mencatat Sidang Pleno 14 Agu dan batas pembongkaran tubuh bendungan 7 Sep 2026 terlepas dari status izin.'},
+  {r:'Ketersediaan F2 untuk underdrain Pad C Ext',
+   lv:'Tinggi', tr:'tetap', opt:'Stok akhir pekan 2.058 m³ (13 Nov). Produksi rencana diturunkan dari 765 ke 459 m³/pekan mulai 4 Des; aktual terakhir 422 m³.'},
+  {r:'Biaya Site Instruction dan CER belum disetujui',
+   lv:'Tinggi', tr:'tetap', opt:'Kode proyek MMS tidak dapat dibuat tanpa estimasi biaya yang disetujui, sehingga pengukuran progres dan jadwal terhambat.'}
+];
+/* Laporan Bulanan Des: stabilitas/rembesan (tidak berubah), untuk sandingan dengan kondisi konstruksi */
+const EV_GEOTEK = [
+  ['FoS statik','3,733','≥ 1,50','Aman'],
+  ['FoS surut cepat','2,262','≥ 1,30','Aman'],
+  ['FoS gempa OBE','1,749 – 3,308','≥ 1,20','Aman'],
+  ['FoS gempa MDE','0,643','< 1,10 (deformasi 5,0 cm < 200 cm)','Deformasi memenuhi batas'],
+  ['Uplift SF','1,547','≥ 1,50','Aman, margin tipis'],
+  ['Piping SF','4,23 / 3,07','≥ 3,00','Aman, margin tipis di 3,07']
+];
+
+/* ===== TAB 12 EVALUASI LAPORAN: mesin analitik + antarmuka =====
+   Semua angka turunan dihitung di sini dari EV_* (ev_data.js). Tidak ada angka yang diketik ulang. */
+const EV_NARROW=()=>window.innerWidth<640;
+const EVF=(n,d)=>Number(n).toLocaleString('id-ID',{minimumFractionDigits:d==null?0:d,maximumFractionDigits:d==null?0:d});
+const EVH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function evDays(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
+/* Analisis per proyek: float, kecepatan, ETA, status */
+function evAnalyze(){
+  const out=[]; const last=EV_PER.length-1;
+  EV_PROJ.forEach(p=>{
+    const pts=[]; p.v.forEach((x,i)=>{ if(x) pts.push({i, d:EV_PER[i].d, t:EV_PER[i].t, pl:x[0], ac:x[1], fl:+(x[1]-x[0]).toFixed(2)}); });
+    const cur=pts[pts.length-1], prv=pts.length>1?pts[pts.length-2]:null, fst=pts[0];
+    const live = cur.i===last;                        // masih dilaporkan pada periode terakhir
+    const done = cur.ac>=99.995 && cur.pl>=99.995;    // 100 % plan dan aktual
+    let rateA=null, rateP=null, ratio=null, eta=null, restPts=null, lostFloat=null, stall=null;
+    if(prv){
+      const dd=evDays(prv.d,cur.d);
+      rateA=(cur.ac-prv.ac)/dd*7; rateP=(cur.pl-prv.pl)/dd*7;
+      ratio = rateP>0 ? rateA/rateP : null;
+    }
+    if(p.id==='dam'){ const a=EV_DAM1.act; let k=0; for(let i=a.length-1;i>0;i--){ if(Math.abs(a[i]-a[i-1])<0.7) k++; else break; } stall=k; }
+    restPts = Math.max(0,100-cur.ac);
+    if(live && !done && rateA>0 && !(stall&&stall>=3)){ const days=restPts/(rateA/7); const dt=new Date(new Date(cur.d).getTime()+days*86400000); eta={days:Math.round(days), date:dt}; }
+    if(pts.length>1){ lostFloat=+(cur.fl-Math.max.apply(null,pts.map(q=>q.fl))).toFixed(2); }
+    let st;
+    if(done) st={t:'SELESAI',c:'t',r:'Plan dan aktual 100 %.'};
+    else if(cur.fl<0) st={t:'TERTINGGAL',c:'r',r:'Aktual di bawah rencana ('+EVF(cur.fl,2)+' poin).'};
+    else if(cur.fl<2 && lostFloat<=-3) st={t:'WASPADA',c:'a',r:'Masih unggul '+EVF(cur.fl,2)+' poin, tetapi sudah menyusut '+EVF(Math.abs(lostFloat),2)+' poin dari puncaknya.'};
+    else st={t:'AMAN',c:'t',r:'Unggul '+EVF(cur.fl,2)+' poin terhadap rencana.'};
+    out.push({p,pts,cur,prv,fst,live,done,rateA,rateP,ratio,eta,restPts,lostFloat,stall,st});
+  });
+  return out;
+}
+/* ---------- SVG: grafik float (aktual - rencana) per periode ---------- */
+function evSvgFloat(A){
+  const NW=EV_NARROW(); const W=NW?400:640,H=NW?290:250,L=44,R=12,T=14,B=34; const n=EV_PER.length;
+  const vals=[]; A.forEach(a=>a.pts.forEach(q=>vals.push(q.fl)));
+  const mn=Math.min(-3,Math.floor(Math.min.apply(null,vals)-1)), mx=Math.ceil(Math.max.apply(null,vals)+1);
+  const X=i=>L+(W-L-R)*i/(n-1), Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));
+  let g='';
+  for(let v=Math.ceil(mn/2)*2; v<=mx; v+=2){ g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(56,189,248,${v===0?.55:.12})" ${v===0?'':'stroke-dasharray="3 4"'}/><text x="${L-6}" y="${Y(v)+3}" text-anchor="end" fill="#89a5b6" font-size="10" font-family="monospace">${v}</text>`; }
+  EV_PER.forEach((q,i)=>{ g+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle" fill="#89a5b6" font-size="10" font-family="monospace">${q.t}</text>`; });
+  g+=`<rect x="${L}" y="${Y(0)}" width="${W-L-R}" height="${Y(mn)-Y(0)}" fill="rgba(251,113,133,.07)"/>`;
+  g+=`<text x="${L+6}" y="${Y(mn)-5}" fill="#fb7185" font-size="10" font-family="monospace" opacity=".85">TERTINGGAL (aktual &lt; rencana)</text>`;
+  A.forEach(a=>{
+    const pts=a.pts.map(q=>[X(q.i),Y(q.fl)]);
+    g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${a.p.c}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 4px ${a.p.c}66)"/>`;
+    a.pts.forEach(q=>{ g+=`<circle cx="${X(q.i)}" cy="${Y(q.fl)}" r="3.4" fill="${a.p.c}" stroke="#04101c" stroke-width="1.2"><title>${EVH(a.p.n)} | ${q.t} | float ${EVF(q.fl,2)} poin (aktual ${EVF(q.ac,2)} %, rencana ${EVF(q.pl,2)} %)</title></circle>`; });
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik float aktual dikurangi rencana per periode" style="width:100%;height:auto;display:block">${g}</svg>`;
+}
+/* ---------- SVG: kurva kumulatif DAM-1 (plan vs aktual) ---------- */
+function evSvgDam1(){
+  const NW=EV_NARROW(); const W=NW?400:640,H=NW?270:230,L=40,R=12,T=14,B=34; const D=EV_DAM1, n=D.lab.length;
+  const X=i=>L+(W-L-R)*i/(n-1), Y=v=>T+(H-T-B)*(1-v/100);
+  let g='';
+  [0,25,50,75,100].forEach(v=>{ g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(56,189,248,.12)" stroke-dasharray="3 4"/><text x="${L-6}" y="${Y(v)+3}" text-anchor="end" fill="#89a5b6" font-size="10" font-family="monospace">${v}%</text>`; });
+  D.lab.forEach((t,i)=>{ if(i%(NW?6:4)===0||i===n-1) g+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle" fill="#89a5b6" font-size="10" font-family="monospace">${t}</text>`; });
+  const pl=D.pln.map((v,i)=>X(i)+','+Y(v)).join(' '), ac=D.act.map((v,i)=>X(i)+','+Y(v)).join(' ');
+  // area macet: dari akhir progres bermakna sampai akhir
+  let k=n-1; while(k>0 && Math.abs(D.act[k]-D.act[k-1])<0.7) k--;
+  g+=`<rect x="${X(k)}" y="${T}" width="${X(n-1)-X(k)}" height="${H-T-B}" fill="rgba(245,158,11,.10)"/><text x="${(X(k)+X(n-1))/2}" y="${T+11}" text-anchor="middle" fill="#fbbf24" font-size="10" font-family="monospace">MACET</text>`;
+  g+=`<polyline points="${pl}" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4"/>`;
+  g+=`<polyline points="${ac}" fill="none" stroke="#10b981" stroke-width="2.6" style="filter:drop-shadow(0 0 4px rgba(16,185,129,.5))"/>`;
+  g+=`<circle cx="${X(n-1)}" cy="${Y(D.act[n-1])}" r="4" fill="#10b981" stroke="#04101c" stroke-width="1.4"><title>Aktual ${EVF(D.act[n-1],2)} % pada ${D.lab[n-1]}</title></circle>`;
+  g+=`<text x="${X(n-1)-6}" y="${Y(D.act[n-1])+16}" text-anchor="end" fill="#6ee7b7" font-size="10" font-family="monospace" font-weight="700">${EVF(D.act[n-1],2)} %</text>`;
+  g+=`<g font-family="monospace" font-size="9"><line x1="${L+4}" x2="${L+24}" y1="${H-26}" y2="${H-26}" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 4"/><text x="${L+28}" y="${H-23}" fill="#c3d8e4">Rencana</text><line x1="${L+84}" x2="${L+104}" y1="${H-26}" y2="${H-26}" stroke="#10b981" stroke-width="2.6"/><text x="${L+108}" y="${H-23}" fill="#c3d8e4">Aktual</text></g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kurva kumulatif DAM 1 Filter Buttress" style="width:100%;height:auto;display:block">${g}</svg>`;
+}
+/* ---------- SVG: progres penimbunan bendungan 5 dan 6A per bulan ---------- */
+function evSvgClosure(){
+  const NW=EV_NARROW(); const C=EV_CLOSURE, W=NW?400:640,H=NW?270:230,L=44,R=12,T=14,B=34, n=C.rows.length;
+  const maxV=Math.max.apply(null,C.rows.map(r=>r.vol)); const bw=(W-L-R)/n*0.56;
+  const X=i=>L+(W-L-R)*(i+.5)/n, Yv=v=>T+(H-T-B)*(1-v/(maxV*1.1)), Yp=v=>T+(H-T-B)*(1-v/100);
+  let g='';
+  [0,25,50,75,100].forEach(v=>{ g+=`<line x1="${L}" x2="${W-R}" y1="${Yp(v)}" y2="${Yp(v)}" stroke="rgba(56,189,248,.12)" stroke-dasharray="3 4"/><text x="${L-6}" y="${Yp(v)+3}" text-anchor="end" fill="#89a5b6" font-size="10" font-family="monospace">${v}%</text>`; });
+  C.rows.forEach((r,i)=>{
+    const y=Yv(r.vol), h=H-B-y; const part=r.b.indexOf('Des')===0;
+    g+=`<rect x="${X(i)-bw/2}" y="${y}" width="${bw}" height="${Math.max(1,h)}" rx="3" fill="${part?'rgba(245,158,11,.55)':'rgba(56,189,248,.55)'}" stroke="${part?'#f59e0b':'#38bdf8'}"><title>${r.b}: ${EVF(r.vol,2)} m³ ke badan bendungan</title></rect>`;
+    g+=`<text x="${X(i)}" y="${H-12}" text-anchor="middle" fill="#89a5b6" font-size="10" font-family="monospace">${r.b}</text>`;
+  });
+  const line=C.rows.map((r,i)=>X(i)+','+Yp(r.pct)).join(' ');
+  g+=`<polyline points="${line}" fill="none" stroke="#10b981" stroke-width="2.6" style="filter:drop-shadow(0 0 4px rgba(16,185,129,.5))"/>`;
+  C.rows.forEach((r,i)=>{ g+=`<circle cx="${X(i)}" cy="${Yp(r.pct)}" r="3.4" fill="#10b981" stroke="#04101c" stroke-width="1.2"><title>${r.b}: kumulatif ${EVF(r.cum,2)} m³ = ${EVF(r.pct,2)} % dari ${EVF(C.target)} m³</title></circle>`; });
+  const lr=C.rows[C.rows.length-1]; g+=`<text x="${X(C.rows.length-1)-6}" y="${Yp(lr.pct)-8}" text-anchor="end" fill="#6ee7b7" font-size="10" font-family="monospace" font-weight="700">${EVF(lr.pct,2)} %</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Penimbunan badan bendungan per bulan" style="width:100%;height:auto;display:block">${g}</svg>`;
+}
+/* ---------- NARASI: analisa, risalah, saran, kesimpulan (dihitung dari data) ---------- */
+function evNarrative(A){
+  const by={}; A.forEach(a=>by[a.p.id]=a);
+  const par=by.par, pad=by.pad, pcx=by.pcx, dam=by.dam, intl=by.int;
+  const C=EV_CLOSURE, lr=C.rows[C.rows.length-1], oct=C.rows[3], nov=C.rows[4];
+  const rest=C.target-lr.cum, bln=rest/nov.vol;
+  const dams=EV_DAM1.act, dstall=dam.stall;
+  const etaTxt=a=>a.eta?(a.eta.date.toLocaleDateString('id-ID',{month:'long',year:'numeric'})):'tidak dapat diperkirakan';
+  const analisa=[
+    {h:'1. Cadangan waktu (float) menyusut hampir di semua proyek',
+     p:`Selisih aktual terhadap rencana adalah ukuran cadangan waktu. Pada Perimeter Access Road float turun dari <b>${EVF(par.pts[2].fl,2)}</b> poin (31 Agu) menjadi <b>${EVF(par.cur.fl,2)}</b> poin (16 Nov). Pada Pad A Extension Stage 2 float turun dari <b>${EVF(pad.pts[0].fl,2)}</b> menjadi <b>${EVF(pad.cur.fl,2)}</b> poin. Dari puncaknya float Perimeter telah susut <b>${EVF((1-par.cur.fl/par.pts[2].fl)*100,0)} %</b> dan Pad A Extension Stage 2 <b>${EVF((1-pad.cur.fl/pad.pts[0].fl)*100,0)} %</b>. Penyebabnya bukan penurunan produktivitas yang tajam, melainkan kurva rencana yang menjadi lebih curam: rencana Perimeter naik <b>${EVF(par.rateP,2)}</b> poin/pekan sedangkan aktual <b>${EVF(par.rateA,2)}</b> poin/pekan (rasio ${EVF(par.ratio*100,0)} %). Bila rasio ini bertahan, status berubah menjadi tertinggal dalam beberapa pekan.`},
+    {h:'2. DAM 1 Filter Buttress macet di ujung pekerjaan',
+     p:`DAM 1 mencapai ${EVF(dams[dams.length-1],2)} % tetapi hanya bertambah <b>${EVF(dam.cur.ac-dam.pts[dam.pts.length-2].ac,2)}</b> poin dalam 35 hari terakhir. Selama <b>${dstall}</b> pekan berturut-turut kenaikan mingguan di bawah 0,7 poin, sementara rencana sudah 100 % sejak Oktober. Pola ini khas tahap penyelesaian yang bergantung pada satu pekerjaan sipil kecil dengan bobot besar (V-notch dan weir wall) dan pada pihak lain (BSI), bukan pada kapasitas alat.`},
+    {h:'3. Pad C Extension Stage 1 unggul, tetapi baru seperlima jalan',
+     p:`Pad C Extension Stage 1 adalah satu-satunya proyek yang float-nya melebar (<b>${EVF(pcx.pts[0].fl,2)}</b> menjadi <b>${EVF(pcx.cur.fl,2)}</b> poin) dengan kecepatan aktual <b>${EVF(pcx.rateA,2)}</b> poin/pekan terhadap rencana <b>${EVF(pcx.rateP,2)}</b>. Namun progres absolut hanya <b>${EVF(pcx.cur.ac,2)} %</b>. Dengan kecepatan sekarang, 100 % baru tercapai sekitar <b>${etaTxt(pcx)}</b>, jauh setelah target pad tersedia September 2027. Catatan: kecepatan ini dihitung dari 35 hari terakhir, sedangkan rencana kontraktor menaikkan laju menjadi sekitar 2,5 poin/pekan pada 2027 (kurva rencana laporan 16 Nov), sehingga prakiraan linear ini bersifat konservatif. Unggul terhadap kurva rencana yang landai belum berarti aman terhadap tenggat.`},
+    {h:'4. Penimbunan badan bendungan melambat tajam setelah Oktober',
+     p:`Volume ke badan Bendungan No. 5 dan 6A turun dari <b>${EVF(oct.vol,0)} m³</b> (Okt) menjadi <b>${EVF(nov.vol,0)} m³</b> (Nov), turun ${EVF((1-nov.vol/oct.vol)*100,0)} %. Kumulatif <b>${EVF(lr.cum,2)} m³</b> = <b>${EVF(lr.pct,2)} %</b> dari ${EVF(C.target)} m³. Sisa <b>${EVF(rest,0)} m³</b> setara <b>${EVF(bln,1)} bulan</b> pada laju November. Pada 1 sampai 2 Desember tidak ada penempatan ke Bendungan No. 6A (0 m³), sedangkan 71,1 % volume koridor justru masuk ke badan Pad C Extension Stage 1.`},
+    {h:'5. Risiko terbesar bersifat eksternal terhadap kontraktor',
+     p:`Dari enam risiko tercatat, tiga berstatus <b>Tinggi dan naik atau tetap</b> tanpa mitigasi yang dapat dikendalikan kontraktor sendiri: kompensasi lahan IPPKH OP#4 (kebutuhan 1 Feb 2027, risiko mundur 2 bulan), persetujuan CER untuk kolam buffer/booster, dan relokasi fasilitas B13. Mitigasi B13 bahkan melemah dari "menyusun rencana strategis" (Agu sampai Okt) menjadi "memantau" (Nov).`}
+  ];
+  const risalah=[
+    `Evaluasi ini membandingkan enam laporan mingguan Merdeka Mining Servis (29 Jun, 27 Jul, 31 Agu, 28 Sep, 12 Okt, 16 Nov 2026) dengan Laporan Bulanan Desember 2026 edisi interim (data sampai 02 Des 2026). Tolok ukur utama adalah progres kumulatif fisik (PTD) rencana terhadap aktual, dan volume material pada basis data pergerakan material.`,
+    `Pad C Interlift RL 146 selesai pada 31 Agustus 2026 dengan rencana dan aktual 100 %. Pemasangan IPP selesai 17 dari 17 unit. Pekerjaan sejak September terpusat pada Pad C Extension Stage 1 (pembersihan DAM 5 dan DAM 6, underdrainage, backfill), Perimeter Access Road, Pad A Extension Stage 2, UG Concentrator, dan penyelesaian DAM 1 Filter Buttress.`,
+    `Pada kuantitas, DAM 6 mencapai loading 956.425 dari 2.243.769 m³ (43 %), backfill 418.860 dari 1.308.799 m³ (32 %), dan underdrainage 3.027 dari 7.075 m (43 %). Mud removal DAM 5 mencapai 176.556 dari 435.257 m³ (41 %) dan di atas rencana kumulatif 106.568 m³ (selisih +69.988 m³), tetapi rencana mingguan musim hujan (November sampai Februari) hanya 13.068 m³ sehingga keunggulan ini akan terkikis bila hujan menghambat.`,
+    `Parameter keamanan struktur pada laporan bulanan tidak berubah: FoS statik 3,733, OBE 1,749 sampai 3,308, dan deformasi MDE 5,0 cm masih di bawah batas 200 cm. Margin terkecil ada pada uplift (SF 1,547 terhadap batas 1,50) dan piping (SF 3,07 terhadap batas 3,00). Data instrumentasi terakhir yang terverifikasi masih Oktober 2026 (TARP Level 1), sehingga kondisi November dan Desember belum terbukti oleh pembacaan alat.`,
+    `Keterbatasan: laporan MMS terakhir bertanggal 16 November 2026, sedangkan laporan bulanan memuat data awal Desember (dua hari). Selisih definisi "mud" antara MMS dan basis data membuat angka DAM 5 versi database (193.293 m³, 44,4 %) hanya perkiraan. Prakiraan tanggal selesai di tab ini adalah ekstrapolasi linear kecepatan 35 hari terakhir, bukan jadwal resmi.`
+  ];
+  const saran=[
+    ['P1','Selesaikan DAM 1 dengan satu paket kerja terfokus','Jadikan V-notch dan weir wall sebagai satu pekerjaan kritis dengan target tanggal tunggal. Sepakati dengan BSI daftar tunggakan (punchlist) tertutup dan penyerahan bertahap agar progres 98,53 % dapat ditutup.'],
+    ['P1','Kunci keputusan kolam buffer/booster dan terbitkan LLI','Opsi 2 sudah disepakati namun menunggu persetujuan CER. Keterlambatan pengadaan LLI dari Nov 2026 langsung menunda Stage 2. Eskalasikan persetujuan CER dengan bobot dampak jadwal.'],
+    ['P1','Percepat penyelesaian kompensasi lahan OP#4','Lahan dibutuhkan 1 Feb 2027. Siapkan skenario cadangan memakai kapasitas waste dump tersisa (Bank Soil 546.975 m³ dan Western WD 327.360 m³ setelah kebutuhan) dan petakan kembali urutan loading agar tidak berhenti selama persiapan lahan.'],
+    ['P2','Naikkan alokasi ke badan bendungan sebelum musim hujan puncak','Kembalikan laju mendekati Oktober (200.885 m³/bulan) atau minimal 2 kali laju November. Konfirmasi apakah nol penempatan ke Bendungan No. 6A pada awal Desember adalah rencana elevasi subgrade atau deviasi.'],
+    ['P2','Lindungi progres Perimeter Access Road dari penyusutan float','Tambah satu rotasi alat pada front kritis, dan tinjau ulang rencana mingguan 2,7 poin yang melampaui kapasitas aktual 1,54 poin/pekan, agar rebaseline realistis sebelum status berubah menjadi tertinggal.'],
+    ['P2','Jaga pasokan F2 dan produktivitas underdrainage','Produksi aktual 422 m³/pekan di bawah rencana turun 459 m³/pekan. Tetapkan stok minimum F2 dan jadwal produksi quarry agar tidak menjadi penghambat setelah izin terbit.'],
+    ['P3','Lengkapi data mutu dan instrumentasi','Unggah register FDT layer 48 sampai 68, hasil uji Sub Base (gradasi, CBR, kepadatan), pembaruan source approval F2, serta pembacaan VWP, inklinometer, dan weir November sampai Desember. Tanpa ini status TARP hanya valid sampai Oktober.'],
+    ['P3','Selaraskan definisi material MMS dan basis data','Perbedaan definisi "mud" membuat dua angka DAM 5 (176.556 dan 193.293 m³). Tetapkan satu definisi baku agar pelaporan dapat diaudit.']
+  ];
+  const kesimpulan=[
+    `<b>Kinerja umum baik tetapi cadangan waktu menipis.</b> Seluruh proyek aktif masih "Ahead" kecuali DAM 1, namun dua proyek besar (Perimeter dan Pad A Extension Stage 2) kehilangan lebih dari separuh keunggulannya sejak Agustus.`,
+    `<b>Kendala utama bukan kapasitas alat, melainkan keputusan dan izin pihak lain</b> (OP#4, CER, B13, izin penutupan dam). Selama itu belum selesai, percepatan di lapangan tidak otomatis memajukan tanggal kesiapan Pad C Extension Stage 2 (September 2027).`,
+    `<b>Keamanan struktur terpenuhi</b> berdasarkan analisis terakhir, tetapi margin uplift 1,547 dan piping 3,07 tipis dan belum diperkuat data instrumentasi sesudah Oktober.`,
+    `<b>Tiga hal yang paling menentukan dalam 30 hari ke depan:</b> menutup DAM 1, memulihkan laju penimbunan badan bendungan, dan memperoleh persetujuan CER kolam buffer/booster.`
+  ];
+  return {analisa,risalah,saran,kesimpulan};
+}
+/* ---------- RENDER ---------- */
+let EV_DONE=false;
+function evRender(){
+  const root=document.getElementById('evRoot'); if(!root) return;
+  const A=evAnalyze(); const N=evNarrative(A);
+  const live=A.filter(a=>a.live&&!a.done);
+  const avgFloat=live.reduce((s,a)=>s+a.cur.fl,0)/live.length;
+  const behind=A.filter(a=>a.live&&a.cur.fl<0).length;
+  const lr=EV_CLOSURE.rows[EV_CLOSURE.rows.length-1];
+  const kpi=[
+    {l:'Proyek aktif dipantau',v:live.length,u:'',d:'Interlift RL 146 sudah selesai (100 %)',c:'#38bdf8'},
+    {l:'Rata-rata float',v:EVF(avgFloat,2),u:'poin',d:'aktual dikurangi rencana, 16 Nov',c:avgFloat<2?'#f59e0b':'#10b981'},
+    {l:'Proyek tertinggal',v:behind,u:'',d:'DAM 1 Filter Buttress (-1,47 poin)',c:behind?'#fb7185':'#10b981'},
+    {l:'Penimbunan bendungan',v:EVF(lr.pct,2),u:'%',d:EVF(lr.cum,0)+' dari '+EVF(EV_CLOSURE.target)+' m³',c:'#a78bfa'}
+  ];
+  const kpiH=kpi.map(k=>`<div class="kpi" style="--k:${k.c}"><div class="l">${k.l}</div><div class="v">${k.v}${k.u?`<small>${k.u}</small>`:''}</div><div class="d">${k.d}</div></div>`).join('');
+  const rows=A.map(a=>{
+    const eta=a.done?'selesai 31 Agu':(!a.live?'tidak dilaporkan':(a.stall&&a.stall>=3?'macet '+a.stall+' pekan':(a.eta?a.eta.date.toLocaleDateString('id-ID',{month:'short',year:'numeric'}):'n/a')));
+    const rt=a.rateA==null?'n/a':`${EVF(a.rateA,2)} / ${EVF(a.rateP,2)}`;
+    const ratioC=a.ratio==null?'':(a.ratio>=1?'t':(a.ratio>=0.7?'a':'r'));
+    return `<tr><td><b style="color:${a.p.c}">&#9679;</b> ${EVH(a.p.n)}</td><td class="num">${EVF(a.cur.pl,2)}</td><td class="num"><b>${EVF(a.cur.ac,2)}</b></td><td class="num"><b>${a.cur.fl>=0?'+':''}${EVF(a.cur.fl,2)}</b></td><td class="num">${rt}</td><td>${a.ratio==null?'':`<span class="pill ${ratioC}">${EVF(a.ratio*100,0)} %</span>`}</td><td>${eta}</td><td><span class="pill ${a.st.c}">${a.st.t}</span></td></tr>`;
+  }).join('');
+  const legend=A.map(a=>`<span style="display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--ink2)"><i style="width:14px;height:3px;border-radius:2px;background:${a.p.c};display:inline-block"></i>${EVH(a.p.n)}</span>`).join('');
+  const qty=EV_QTY.map(q=>{ const p=q.a/q.t*100; const col=p>=80?'#10b981':(p>=50?'#38bdf8':'#f59e0b');
+    return `<div class="evBar"><div class="evBarH"><span>${EVH(q.n)}</span><b>${EVF(p,0)} %</b></div><div class="evTrack"><i style="width:${p.toFixed(1)}%;background:${col}"></i></div><div class="evBarF">${EVF(q.a)} dari ${EVF(q.t)} ${q.u} <em>${q.w}</em></div></div>`; }).join('');
+  const risk=EV_RISK.map(r=>`<div class="evRisk ${r.lv==='Tinggi'?'hi':'md'}"><div class="evRiskT"><span class="pill ${r.lv==='Tinggi'?'r':'a'}">${r.lv.toUpperCase()}</span><span class="pill ${r.tr==='naik'?'r':(r.tr==='turun'?'t':'c')}">${r.tr==='naik'?'&#9650; NAIK':(r.tr==='turun'?'&#9660; TURUN':'&#9644; TETAP')}</span></div><b>${EVH(r.r)}</b><p>${EVH(r.opt)}</p></div>`).join('');
+  const geo=EV_GEOTEK.map(g=>`<tr><td>${g[0]}</td><td class="num"><b>${g[1]}</b></td><td>${g[2]}</td><td>${g[3]}</td></tr>`).join('');
+  const clos=EV_CLOSURE.rows.map(r=>`<tr><td>${r.b}</td><td class="num">${EVF(r.rit)}</td><td class="num">${EVF(r.vol,2)}</td><td class="num">${EVF(r.cum,2)}</td><td class="num"><b>${EVF(r.pct,2)} %</b></td></tr>`).join('');
+  root.innerHTML=`
+  <div class="evHead"><div><div class="chip" style="width:max-content"><span class="dot"></span>EVALUASI LAPORAN &middot; JUN&ndash;DES 2026</div>
+    <h2 class="evTitle">Evaluasi Laporan Progres Konstruksi</h2>
+    <div class="lead">Enam laporan mingguan Merdeka Mining Servis (29 Jun sampai 16 Nov 2026) dibandingkan dengan Laporan Bulanan Desember 2026 edisi interim. Angka turunan (float, kecepatan, prakiraan selesai) dihitung langsung dari data laporan.</div></div></div>
+  <div class="grid g4" style="margin-top:12px">${kpiH}</div>
+
+  <div class="card evCard"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>Progres Kumulatif per Proyek (PTD, 16 November 2026)</h3>
+    <div class="tblwrap" style="max-height:none"><table class="t evT"><thead><tr><th>Proyek</th><th>Rencana %</th><th>Aktual %</th><th>Float (poin)</th><th>Kecepatan aktual / rencana (poin per pekan)</th><th>Rasio</th><th>Prakiraan selesai</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="mut evNote">Kecepatan dihitung dari dua laporan terakhir yang memuat proyek tersebut (12 Okt sampai 16 Nov = 35 hari). Prakiraan selesai adalah ekstrapolasi linear dan bukan jadwal resmi.</div></div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card evCard"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18"/></svg></span>Float per Periode</h3>
+      <div class="evChart">${evSvgFloat(A)}</div><div class="evLeg">${legend}</div>
+      <div class="mut evNote">Float = aktual dikurangi rencana. Garis menuju nol berarti keunggulan habis. Arahkan kursor ke titik untuk melihat nilai.</div></div>
+    <div class="card evCard"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V8l8-5 8 5v12"/></svg></span>DAM 1 Filter Buttress: Kurva Kumulatif</h3>
+      <div class="evChart">${evSvgDam1()}</div>
+      <div class="mut evNote">Rencana mencapai 100 % pada 2 Okt, aktual tertahan di 98,53 % (13 Nov). Fase 2 (20 %) dijadwalkan mulai 1 Jan 2027.</div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card evCard"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M6 21V10M12 21V4M18 21v-7"/></svg></span>Penimbunan Badan Bendungan No. 5 dan 6A</h3>
+      <div class="evChart">${evSvgClosure()}</div>
+      <div class="tblwrap" style="max-height:none;margin-top:8px"><table class="t evT"><thead><tr><th>Bulan</th><th>Ritase</th><th>Volume (m³)</th><th>Kumulatif (m³)</th><th>Terhadap 580.000 m³</th></tr></thead><tbody>${clos}</tbody></table></div>
+      <div class="mut evNote">Sumber: Laporan Bulanan Desember 2026, Tabel 4.5. Batang kuning adalah data parsial (01 sampai 02 Desember).</div></div>
+    <div class="card evCard"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>Kuantitas Pekerjaan Aktual (16 Nov)</h3>
+      <div class="evBars">${qty}</div></div>
+  </div>
+
+  <div class="card evCard" style="margin-top:12px"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span>Register Risiko yang Berkembang</h3>
+    <div class="evRiskGrid">${risk}</div></div>
+
+  <div class="grid g23" style="margin-top:12px">
+    <div class="card evCard evAna"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></span>Analisa</h3>
+      ${N.analisa.map(a=>`<div class="evAnaI"><h4>${a.h}</h4><p>${a.p}</p></div>`).join('')}</div>
+    <div class="card evCard"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>Parameter Keamanan Struktur (Lap. Bulanan Des)</h3>
+      <div class="tblwrap" style="max-height:none"><table class="t evT"><thead><tr><th>Parameter</th><th>Nilai</th><th>Batas</th><th>Status</th></tr></thead><tbody>${geo}</tbody></table></div>
+      <div class="note" style="margin-top:10px"><b>Catatan:</b> pembacaan instrumentasi terakhir yang terverifikasi adalah Oktober 2026 (TARP Level 1, IKKK Bow-Tie 0,87 ALARP). Nilai di atas berasal dari analisis desain, bukan dari pembacaan November atau Desember.</div></div>
+  </div>
+
+  <div class="card evCard" style="margin-top:12px"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h10"/></svg></span>Risalah Teknis</h3>
+    <div class="evRis">${N.risalah.map((p,i)=>`<p><b class="evNo">${i+1}</b>${p}</p>`).join('')}</div></div>
+
+  <div class="card evCard" style="margin-top:12px"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Saran Teknis</h3>
+    <div class="evSaran">${N.saran.map(s=>`<div class="evS ${s[0]}"><span class="pill ${s[0]==='P1'?'r':(s[0]==='P2'?'a':'c')}">${s[0]}</span><div><b>${s[1]}</b><p>${s[2]}</p></div></div>`).join('')}</div>
+    <div class="mut evNote">P1 = tindak dalam 2 minggu. P2 = dalam 30 hari. P3 = dalam kuartal berjalan.</div></div>
+
+  <div class="card evCard evKes" style="margin-top:12px"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></span>Kesimpulan</h3>
+    <ul class="cl">${N.kesimpulan.map(k=>`<li>${k}</li>`).join('')}</ul>
+    <div class="evAct"><button type="button" class="tbtn prim" id="evWordBtn">Unduh Evaluasi (Word)</button><button type="button" class="tbtn" id="evCsvBtn">Unduh Data (CSV)</button></div></div>`;
+  const wb=document.getElementById('evWordBtn'); if(wb) wb.onclick=evWord;
+  const cb=document.getElementById('evCsvBtn'); if(cb) cb.onclick=evCsv;
+  EV_DONE=true; EV_LASTNARROW=EV_NARROW();
+}
+let EV_LASTNARROW=null;
+window.addEventListener('resize',()=>{ const nw=EV_NARROW(); if(EV_LASTNARROW!==null&&nw!==EV_LASTNARROW&&document.getElementById('tab-eval')&&document.getElementById('tab-eval').classList.contains('on')) evRender(); EV_LASTNARROW=nw; });
+function evCsv(){
+  const A=evAnalyze(); let c='Proyek;Tanggal;Rencana %;Aktual %;Float\n';
+  A.forEach(a=>a.pts.forEach(q=>{ c+=`${a.p.n};${q.d};${String(q.pl).replace('.',',')};${String(q.ac).replace('.',',')};${String(q.fl).replace('.',',')}\n`; }));
+  const b=new Blob(['\ufeff'+c],{type:'text/csv;charset=utf-8'}); const u=URL.createObjectURL(b);
+  const a=document.createElement('a'); a.href=u; a.download='Evaluasi_Progres_PTD_Jun_Nov_2026.csv'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},400);
+}
+function evWord(){
+  const A=evAnalyze(), N=evNarrative(A);
+  const strip=s=>String(s).replace(/<[^>]+>/g,'');
+  const t=(h,rows)=>`<table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse;font-size:10pt;width:100%"><tr>${h.map(x=>`<th style="background:#dbeafe;text-align:left">${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+  const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Evaluasi Laporan Progres Konstruksi</title><style>body{font-family:Calibri,Arial;font-size:11pt;line-height:1.35}h1{font-size:18pt;color:#0b3a5c}h2{font-size:14pt;color:#0b3a5c;border-bottom:1px solid #0b3a5c;margin-top:16pt}h3{font-size:12pt}p{margin:4pt 0}</style></head><body>
+  <h1>Evaluasi Laporan Progres Konstruksi, Juni sampai Desember 2026</h1>
+  <p>Penghapusan Fungsi Bendungan No. 5 dan 6A, Heap Leach Pad C Extension, Tujuh Bukit, PT Bumi Suksesindo. Sumber: enam laporan mingguan Merdeka Mining Servis (29 Jun sampai 16 Nov 2026) dan Laporan Bulanan Desember 2026 edisi interim.</p>
+  <h2>1. Progres Kumulatif per Proyek (16 November 2026)</h2>
+  ${t(['Proyek','Rencana %','Aktual %','Float','Kecepatan aktual/rencana (poin per pekan)','Status'],A.map(a=>[a.p.n,EVF(a.cur.pl,2),EVF(a.cur.ac,2),(a.cur.fl>=0?'+':'')+EVF(a.cur.fl,2),a.rateA==null?'n/a':EVF(a.rateA,2)+' / '+EVF(a.rateP,2),a.st.t]))}
+  <h2>2. Penimbunan Badan Bendungan No. 5 dan 6A</h2>
+  ${t(['Bulan','Ritase','Volume (m3)','Kumulatif (m3)','Terhadap 580.000 m3'],EV_CLOSURE.rows.map(r=>[r.b,EVF(r.rit),EVF(r.vol,2),EVF(r.cum,2),EVF(r.pct,2)+' %']))}
+  <h2>3. Analisa</h2>${N.analisa.map(a=>`<h3>${strip(a.h)}</h3><p>${strip(a.p)}</p>`).join('')}
+  <h2>4. Risalah Teknis</h2>${N.risalah.map((p,i)=>`<p>${i+1}. ${strip(p)}</p>`).join('')}
+  <h2>5. Register Risiko</h2>${t(['Risiko','Tingkat','Tren','Mitigasi / status'],EV_RISK.map(r=>[r.r,r.lv,r.tr,r.opt]))}
+  <h2>6. Parameter Keamanan Struktur</h2>${t(['Parameter','Nilai','Batas','Status'],EV_GEOTEK)}
+  <h2>7. Saran Teknis</h2>${N.saran.map(s=>`<p><b>[${s[0]}] ${s[1]}.</b> ${s[2]}</p>`).join('')}
+  <h2>8. Kesimpulan</h2>${N.kesimpulan.map(k=>`<p>&bull; ${strip(k)}</p>`).join('')}
+  <p style="margin-top:14pt;font-size:9pt;color:#555">Prakiraan selesai adalah ekstrapolasi linear kecepatan 35 hari terakhir, bukan jadwal resmi. Disusun dengan Geologi Command Centre Pro.</p></body></html>`;
+  const b=new Blob(['\ufeff',html],{type:'application/msword'}); const u=URL.createObjectURL(b);
+  const a=document.createElement('a'); a.href=u; a.download='Evaluasi_Laporan_Progres_Konstruksi_Des_2026.doc'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},400);
+}
+
+/* ===== v5.0 boot: mini player X, dock, badge evaluasi ===== */
+(function(){
+  /* --- Mini player: X menutup tampilan mini TANPA menghentikan musik --- */
+  window.GCC_MINI_HIDDEN=false;
+  const _mpMini=window.mpMini;
+  if(typeof _mpMini==='function'){
+    window.mpMini=function(){
+      _mpMini();
+      const m=document.getElementById('mpMini');
+      if(m && window.GCC_MINI_HIDDEN) m.classList.remove('on');
+    };
+  }
+  function bindMini(){
+    const x=document.getElementById('mpMiniClose'); if(!x||x.__b) return; x.__b=1;
+    x.addEventListener('click',e=>{
+      e.stopPropagation();
+      window.GCC_MINI_HIDDEN=true;
+      document.getElementById('mpMini').classList.remove('on');
+    });
+    /* membuka panel atau memulai lagu lain memunculkan mini lagi */
+    const open=document.getElementById('mpMiniOpen'); if(open) open.addEventListener('click',()=>{ window.GCC_MINI_HIDDEN=false; });
+    ['btnMusic','musicFab'].forEach(id=>{ const b=document.getElementById(id); if(b) b.addEventListener('click',()=>{ window.GCC_MINI_HIDDEN=false; }); });
+    /* Stop: musik berhenti, jadi mini ikut hilang sampai ada lagu diputar lagi.
+       (Event 'pause' audio datang belakangan dan memicu mpUi, sehingga mini sempat muncul kembali.) */
+    const st=document.getElementById('mpMiniStop'); if(st) st.addEventListener('click',()=>{
+      window.GCC_MINI_HIDDEN=true; window.GCC_STOPPED=true;
+      setTimeout(()=>{ const m=document.getElementById('mpMini'); if(m) m.classList.remove('on'); },0);
+    });
+  }
+  /* reset penanda ketika lagu berganti (agar pengguna tahu apa yang sedang main) */
+  const _pi=window.mpPlayIndex;
+  if(typeof _pi==='function'){
+    window.mpPlayIndex=function(i){ const prev=window.MP&&MP.idx; const r=_pi.apply(this,arguments); if(window.MP&&MP.idx!==prev) window.GCC_MINI_HIDDEN=false; return r; };
+  }
+  const _tg=window.mpToggle;
+  if(typeof _tg==='function'){
+    window.mpToggle=function(){ const r=_tg.apply(this,arguments); setTimeout(()=>{ if(window.MP&&MP.playing){ window.GCC_MINI_HIDDEN=false; window.GCC_STOPPED=false; if(typeof mpMini==='function') mpMini(); } },80); return r; };
+  }
+  /* --- badge tab evaluasi --- */
+  function badge(){
+    try{
+      const A=evAnalyze(); const w=A.filter(a=>a.live&&(a.st.c==='r'||a.st.c==='a')).length;
+      const b=document.querySelector('.nb[data-tab="eval"] .badge'); if(b){ b.textContent=w; b.style.display=w?'':'none'; b.title=w+' proyek perlu perhatian (waspada atau tertinggal)'; }
+    }catch(e){}
+  }
+  function init(){ bindMini(); badge(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  window.addEventListener('load',()=>setTimeout(init,600));
+})();
+
+/* ===== v5.1: Bumi 3D tampil PENUH (tidak terpotong) + ZOOM IN/OUT =====
+   Dasar perbaikan: kanvas target digambar dari buffer 1024x1024 dengan skala
+   d = min(w,h) * fit. Nilai fit lama 1,45 (boot) dan 1,32 (screensaver) membuat
+   bola melewati tepi kanvas, sehingga tampak terpotong kiri dan kanan.
+   Fit kini 1 (bola + atmosfer = 92 % sisi terpendek, selalu utuh) dan kamera
+   dijauhkan ke 4,12 satuan agar atmosfer tidak terpotong di dalam buffer.
+   Zoom mengalikan fit tersebut. */
+(function(){
+  const MIN=0.55, MAX=2.8, KEY='gcc_globe_zoom';
+  const GZ={zoom:1, base:1};
+  try{ const z=parseFloat(localStorage.getItem(KEY)); if(isFinite(z)&&z>=MIN&&z<=MAX) GZ.zoom=z; }catch(e){}
+  window.GZ=GZ;
+
+  /* dipakai loop gambar: latar dasbor dan globe modal tidak ikut zoom */
+  window.gZoomOf=function(el){
+    if(!el) return 1;
+    const id=el.id||'';
+    if(id==='dashGlobeBg'||id==='devGlobe') return 1;
+    return GZ.zoom;
+  };
+
+  let hintEl=null, hintT=0;
+  function overlayOn(id){ const o=document.getElementById(id); return !!o && (id==='bootOv' ? !o.classList.contains('gone') : o.classList.contains('on')); }
+  function activeOverlay(){ return overlayOn('ssOv') ? 'ssOv' : (overlayOn('bootOv') ? 'bootOv' : null); }
+  function paint(){
+    GZ.base=GZ.zoom;
+    document.querySelectorAll('.gzCtl .gzPct').forEach(e=>{ e.textContent=Math.round(GZ.zoom*100)+'%'; });
+    const ov=activeOverlay(); if(!ov) return;
+    let h=document.getElementById('gzHint');
+    if(!h){ h=document.createElement('div'); h.id='gzHint'; h.className='gzHint'; (document.getElementById(ov)||document.body).appendChild(h); }
+    h.textContent='Zoom Bumi '+Math.round(GZ.zoom*100)+'%';
+    h.classList.add('on'); clearTimeout(hintT); hintT=setTimeout(()=>h.classList.remove('on'),1400);
+    try{ localStorage.setItem(KEY,String(GZ.zoom)); }catch(e){}
+  }
+  function setZoom(z){ GZ.zoom=Math.max(MIN,Math.min(MAX,z)); paint(); }
+  function by(f){ setZoom(GZ.zoom*f); }
+  function reset(){ setZoom(1); }
+
+  /* --- kontrol tombol pada tiap layar bumi --- */
+  function buildCtl(host){
+    if(!host||host.querySelector('.gzCtl')) return;
+    const d=document.createElement('div'); d.className='gzCtl';
+    d.innerHTML='<button type="button" class="gzBtn" data-gz="out" aria-label="Perkecil bumi">&minus;</button>'+
+                '<button type="button" class="gzBtn gzPct" data-gz="reset" aria-label="Ukuran asli">100%</button>'+
+                '<button type="button" class="gzBtn" data-gz="in" aria-label="Perbesar bumi">+</button>';
+    d.addEventListener('click',e=>{
+      const b=e.target.closest('[data-gz]'); if(!b) return;
+      e.preventDefault(); e.stopPropagation();
+      const a=b.getAttribute('data-gz'); if(a==='in') by(1.15); else if(a==='out') by(1/1.15); else reset();
+    });
+    d.addEventListener('pointerdown',e=>e.stopPropagation());
+    d.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
+    host.appendChild(d);
+    d.querySelector('.gzPct').textContent=Math.round(GZ.zoom*100)+'%';
+  }
+  function ensureCtls(){
+    const b=document.getElementById('bootOv'); if(b&&!b.classList.contains('gone')) buildCtl(b);
+    const s=document.getElementById('ssOv'); if(s&&s.classList.contains('on')) buildCtl(s);
+  }
+
+  /* --- roda tetikus / cubit dua jari / papan ketik --- */
+  function bind(ov){
+    if(!ov||ov.__gzb) return; ov.__gzb=1;
+    ov.addEventListener('wheel',e=>{
+      if(!ov.classList.contains('on')&&!document.getElementById('bootOv')?.contains(ov)) return;
+      e.preventDefault(); by(e.deltaY<0?1.09:1/1.09);
+    },{passive:false});
+    let d0=0;
+    const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+    ov.addEventListener('touchstart',e=>{ if(e.touches.length===2) d0=dist(e.touches); },{passive:true});
+    ov.addEventListener('touchmove',e=>{
+      if(e.touches.length!==2||!d0) return;
+      e.preventDefault();
+      const d=dist(e.touches);
+      if(d>10){ GZ.zoom=Math.max(MIN,Math.min(MAX,GZ.zoom*(d/d0))); d0=d; paint(); }
+    },{passive:false});
+    ov.addEventListener('touchend',e=>{ if(e.touches.length<2) d0=0; },{passive:true});
+  }
+  function bindAll(){
+    ['bootOv','ssOv'].forEach(id=>{ const el=document.getElementById(id); if(el) bind(el); });
+    ensureCtls();
+  }
+  document.addEventListener('keydown',e=>{
+    const ov=activeOverlay(); if(!ov) return;
+    if(e.target.matches('input,textarea,select')) return;
+    if(e.key==='+'||e.key==='='){ e.preventDefault(); by(1.15); }
+    else if(e.key==='-'||e.key==='_'){ e.preventDefault(); by(1/1.15); }
+    else if(e.key==='0'){ e.preventDefault(); reset(); }
+  });
+
+  /* layar bumi dibuka/ditutup: pasang kontrol & hint */
+  const watch=()=>{ bindAll(); requestAnimationFrame(watch); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>{ bindAll(); watch(); });
+  else { bindAll(); watch(); }
+
+  /* hint sekali saat boot pertama tampil */
+  setTimeout(()=>{
+    const h=document.getElementById('gzHint'); if(h&&activeOverlay()){ h.textContent='Gulir, cubit, atau tombol + \u2212 untuk zoom Bumi'; h.classList.add('on'); setTimeout(()=>h.classList.remove('on'),4200); }
+  },2200);
+})();
+
 </script>
 </body></html>
