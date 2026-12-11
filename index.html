@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>GEOLOGI COMMAND CENTRE PRO v5.1 — Laporan Teknis Geologi, Evaluasi Progres Konstruksi Bendungan No. 5 &amp; 6A, Tujuh Bukit</title>
+<title>GEOLOGI COMMAND CENTRE PRO v5.4 — Laporan Teknis Geologi, Evaluasi Progres Konstruksi Bendungan No. 5 &amp; 6A, Tujuh Bukit</title>
 <meta name="description" content="Aplikasi penjelas Laporan Teknis Geologi Bendungan No. 5 dan No. 6A, Tujuh Bukit – PT Bumi Suksesindo: boot dan screensaver 3D Bumi dengan tanggal Masehi dan Hijriyah, peta titik bor dan SPT, workflow, metrik, risalah, saran, kesimpulan, ekspor Word, chatbot pintar mengapung, dan Play Music." />
 <meta name="theme-color" content="#04101c" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304101c'/%3E%3Cpath d='M8 44 L20 26 L30 36 L40 18 L56 44 Z' fill='%2310b981' opacity='0.9'/%3E%3Ccircle cx='46' cy='16' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
@@ -1394,6 +1394,61 @@ html:not(.dark) #hClock b,body.light #hClock b{filter:none}
 /* ponsel: glow lebih tipis agar tidak menyentuh tepi layar */
 @media(max-width:640px){#bootGlobe,#ssGlobe{filter:drop-shadow(0 0 24px rgba(56,189,248,.18))}}
 
+/* ---- 7. Menu tab: semua tab terjangkau (v5.2) ---- */
+.nav{top:var(--hdH,60px)}
+@media(min-width:1000px){
+  .navin{flex-wrap:wrap;overflow-x:visible;row-gap:6px;justify-content:center;padding-bottom:9px}
+  .nav::after{display:none}
+}
+@media(max-width:999px){
+  .navin{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-right:36px}
+  .nb{scroll-snap-align:center}
+  .nav::after{content:"";position:absolute;right:0;top:0;bottom:0;width:36px;pointer-events:none;z-index:2;
+    background:linear-gradient(90deg,rgba(6,23,38,0),rgba(6,23,38,.97));opacity:0;transition:opacity .2s}
+  .nav.scrollable::after{opacity:1}
+  .nav.atEnd::after{opacity:0}
+  .nav::before{content:"\203A";position:absolute;right:6px;top:50%;transform:translateY(-50%);z-index:3;
+    color:#7dd3fc;font-size:17px;font-weight:800;line-height:1;pointer-events:none;opacity:0;
+    text-shadow:0 0 10px rgba(56,189,248,.8)}
+  .nav.scrollable::before{opacity:1;animation:navCue 1.7s ease-in-out infinite}
+  .nav.atEnd::before{opacity:0;animation:none}
+}
+@keyframes navCue{0%,100%{transform:translate(0,-50%)}50%{transform:translate(4px,-50%)}}
+
+/* ---- 8. Panel beban kendaraan LV & ADT (v5.3) ---- */
+.slLdBox{margin-top:7px;border:1px solid rgba(251,191,36,.34);border-radius:10px;background:rgba(30,20,4,.34);padding:7px 8px}
+.slLdHd{font-family:var(--mono);font-size:8.6px;letter-spacing:.14em;color:#fcd34d;margin-bottom:6px}
+.slLd{border:1px solid rgba(148,163,184,.22);border-radius:8px;padding:5px 6px;margin-bottom:5px;background:rgba(4,16,28,.5)}
+.slLd.on{border-color:rgba(251,191,36,.55);background:rgba(120,53,15,.22)}
+.slLdTop{display:flex;align-items:center;gap:6px}
+.slLdTop b{font-size:10px;color:#fcd34d;letter-spacing:.03em}
+.slLdTop span{font-size:8.8px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slLdSw{position:relative;width:26px;height:14px;flex:0 0 auto;cursor:pointer}
+.slLdSw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.slLdSw i{position:absolute;inset:0;border-radius:8px;background:rgba(100,116,139,.45);transition:.18s}
+.slLdSw i::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#e2e8f0;transition:.18s}
+.slLdSw input:checked + i{background:linear-gradient(120deg,#f59e0b,#fbbf24)}
+.slLdSw input:checked + i::after{left:14px;background:#3b1d05}
+.slLdIn{display:flex;gap:4px;margin-top:5px}
+.slLdIn label{flex:1;display:flex;align-items:center;gap:2px;font-size:8.6px;color:var(--mut)}
+.slLdIn input{width:100%;min-width:0;background:rgba(4,16,28,.85);border:1px solid rgba(148,163,184,.3);border-radius:5px;
+  color:#e2e8f0;font-family:var(--mono);font-size:9.2px;padding:2px 3px}
+.slLdIn em{font-style:normal;font-size:8px;color:var(--mut2);flex:0 0 auto}
+.slLdR{width:100%;margin-top:4px;height:3px;accent-color:#fbbf24}
+.slLdBtn{display:flex;gap:3px;margin-top:2px}
+.slLdBtn button{flex:1;font-family:var(--mono);font-size:8.2px;letter-spacing:.03em;padding:4px 2px;border-radius:6px;
+  border:1px solid rgba(251,191,36,.35);background:rgba(8,28,44,.8);color:#fcd34d;cursor:pointer;transition:.15s}
+.slLdBtn button:hover{background:rgba(251,191,36,.22);color:#fff}
+.slLdNote{font-size:8.6px;line-height:1.45;color:var(--mut2);margin-top:5px}
+
+/* ---- 9. Dock melayang: Play Music DI ATAS tombol chatbot (v5.4) ---- */
+#fabDock .fabRow{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#fabDock .fabRow>button{flex:0 0 auto}
+#fabDock #musicFab .lbl{display:block;position:absolute;top:-13px;bottom:auto;left:50%;transform:translateX(-50%);
+  font-size:7.5px;letter-spacing:.14em;white-space:nowrap}
+#fabDock.hid .fabRow{gap:0}
+@media(max-width:520px){#fabDock .fabRow{gap:8px}}
+
 </style>
 </head>
 <body>
@@ -1452,7 +1507,7 @@ html:not(.dark) #hClock b,body.light #hClock b{filter:none}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20"/><path d="M3 19 9 8l4 6 3-4 5 9"/><circle cx="18" cy="5" r="2.2"/></svg>
       </div>
       <div style="min-width:0">
-        <div class="bname">GEOLOGI <span class="grad">COMMAND CENTRE</span> <span class="mono" style="font-size:9px;color:var(--amber)">v5.1</span></div>
+        <div class="bname">GEOLOGI <span class="grad">COMMAND CENTRE</span> <span class="mono" style="font-size:9px;color:var(--amber)">v5.4</span></div>
         <div class="bsub">Laporan Teknis Geologi &middot; Dam 5 &amp; 6A &middot; Tujuh Bukit &ndash; PT Bumi Suksesindo</div>
       </div>
     </div>
@@ -1490,7 +1545,6 @@ html:not(.dark) #hClock b,body.light #hClock b{filter:none}
     <button class="nb" data-tab="kekar" type="button"><span class="num">09</span>STRUKTUR KEKAR<span class="badge"></span></button>
     <button class="nb" data-tab="sl" type="button"><span class="num">10</span>STABILITAS &amp; HEAP LEACH<span class="badge"></span></button>
     <button class="nb" data-tab="eval" type="button"><span class="num">11</span>EVALUASI LAPORAN<span class="badge"></span></button>
-    <button class="nb" data-tab="chat" type="button"><span class="num">12</span>CHATBOT AI</button>
   </div>
 </nav>
 
@@ -2814,6 +2868,7 @@ const SL_PARAM=[
   {n:'Sudut geser &phi;&prime;', v:'23&ndash;38&deg;', why:'Tanah penutup 23&deg;, tuf 26&deg;, andesit 38&deg;, bijih 32&ndash;36&deg;. Bijih heap leach memakai 32&deg; karena material hancur dan dipadatkan.'},
   {n:'Rasio tekanan pori r<sub>u</sub>', v:'0,18&ndash;0,35', why:'0,18 untuk timbunan teririgasi dengan drainase baik, 0,35 untuk galian tanpa kendali air. Dipakai bila tidak ada data piezometer.'},
   {n:'Beban merata q', v:'20&ndash;50 kPa', why:'Alat berat di crest 20 kPa, tumpukan sementara 50 kPa. Beban menambah W pada irisan dan menurunkan F.'},
+  {n:'Beban kendaraan LV & ADT', v:'LV 20 kPa / 2,5 m; ADT 175 kPa / 4,0 m', why:'Kendaraan ringan (LV) dan articulated dump truck (ADT) beroperasi di pad. Beban tapak menambah W pada irisan di bawahnya, bekerja pada mode r_u maupun mode muka air, dan posisinya dapat digeser pada gambar untuk simulasi.'},
   {n:'PGA OBE / MDE', v:'0,19 g / 0,52 g', why:'Nilai asumsi desain dari acuan Pad C. Harus diganti hasil deagregasi gempa situs.'},
   {n:'Gesekan interface &delta;', v:'24&deg;', why:'HDPE pada tanah residu terpadatkan, sekitar 0,7&ndash;0,8 &phi; tanah. Menentukan keamanan bidang kontak geomembran.'},
   {n:'Permeabilitas k', v:'1,2 &times; 10<sup>&minus;3</sup> cm/s', why:'Bijih hancur hasil uji kolom. Menentukan muka air terperangkap dan debit PLS.'},
@@ -3616,7 +3671,7 @@ function slSlices(geo,xc,yc,R,N,kh){
     let gSum=0,sub=6;
     for(let k=0;k<sub;k++) gSum+=slGammaAt(yBot+(yTop-yBot)*(k+0.5)/sub,geo);
     const gAvg=gSum/sub;
-    const W=gAvg*h*b+st.q*b;
+    const W=gAvg*h*b+(st.q+(window.slAddQ?slAddQ(xm):0))*b;
     const alpha=Math.asin(Math.max(-0.999,Math.min(0.999,(xc-xm)/R)));
     const Lb=b/Math.cos(alpha);
     const lay=slLayerAt(yBot,geo);
@@ -4007,6 +4062,7 @@ function slSideHtml(){
       <button type="button" class="slPore" data-pore="wt" ${st.pore==='wt'?'style="border-color:#38bdf8;color:#bae6fd"':''}>Muka air</button></div>
     ${st.pore==='ru'?slSlider('slRu','Rasio tekanan pori r&#751;',0,0.6,0.01,st.ru,'',2):slSlider('slWt','Muka air (% H)',0,100,1,st.wt*100,' %',0)}
     ${slSlider('slQ','Beban merata q',0,120,5,st.q,' kPa',0)}
+    ${(window.slLoadPanelHtml?slLoadPanelHtml():'')}
     ${slSlider('slKh','Koefisien gempa k&#8341;',0,0.35,0.005,st.kh,'',3)}
   </div>
   <div class="slSec">
@@ -4202,15 +4258,16 @@ function slDraw(){
   geo.pts.forEach(p=>g.lineTo(X(p.x),Y(p.y)));
   g.strokeStyle=ST.c; g.lineWidth=2.2; g.stroke();
   /* muka air */
-  if(st.pore==='wt'&&st.wt>0){
+  if(st.wt>0){
     const wy=st.wt*geo.crestY;
     g.beginPath(); g.moveTo(X(xMin),Y(wy)); g.lineTo(X(xMax),Y(wy));
     g.strokeStyle='rgba(56,189,248,.85)'; g.lineWidth=1.6; g.setLineDash([7,4]); g.stroke(); g.setLineDash([]);
     g.fillStyle='rgba(56,189,248,.75)'; g.font='600 9.5px Inter,sans-serif';
-    g.fillText('muka air '+st.wt*100+'% H',X(xMin)+4,Y(wy)-4);
+    g.fillText((st.pore==='wt'?'muka air ':'muka air (indikatif) ')+(st.wt*100).toFixed(0)+'% H',X(xMin)+4,Y(wy)-4);
     slReg(X(xMin),Y(wy)-6,Math.max(0,X(xMax)-X(xMin)),12,'Muka air tanah',
       'Muka air pada '+(st.wt*100).toFixed(0)+'% tinggi lereng ('+(st.wt*geo.crestY).toFixed(1)+' m di atas dasar pad). Tekanan pori menurunkan tegangan efektif dan faktor keamanan.');
   }
+  if(window.slDrawLoads) slDrawLoads(g,X,Y,geo,w,h);
   /* bidang gelincir: digambar hanya pada bagian yang berada di dalam geometri timbunan */
   const drawArc=(cr,m,col,width,dash)=>{
     if(!cr) return;
@@ -4888,6 +4945,7 @@ function slBind(){
       const q=pos(ev);
       ptrs.set(ev.pointerId,q);
       if(ptrs.size===1){ dragged=false; lastX=q.x; lastY=q.y; try{cv.setPointerCapture(ev.pointerId);}catch(e){} }
+      if(ptrs.size===1&&window.slGrabAt&&slGrabAt(q.x,q.y)){ dragged=true; lastX=q.x; lastY=q.y; return; }
       if(ptrs.size===2){
         const a=[...ptrs.values()];
         pinch0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y); zoom0=SLS.zoom||1;
@@ -4896,6 +4954,7 @@ function slBind(){
     cv.addEventListener('pointermove',ev=>{
       if(!ptrs.has(ev.pointerId)) return;
       const q=pos(ev); const prev=ptrs.get(ev.pointerId); ptrs.set(ev.pointerId,q);
+      if(window.slDragActive&&slDragActive()){ dragged=true; if(window.slDragMove) slDragMove(q.x,q.y); return; }
       if(ptrs.size>=2){
         const a=[...ptrs.values()];
         const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
@@ -4914,6 +4973,7 @@ function slBind(){
     const up=ev=>{
       const q=pos(ev);
       const wasDrag=dragged;
+      if(window.slDragEnd) slDragEnd();
       ptrs.delete(ev.pointerId);
       if(ptrs.size<2) pinch0=0;
       if(ptrs.size===0){
@@ -5142,7 +5202,7 @@ function slWord(){
   <h2>1. Ruang Lingkup dan Geometri</h2>
   <p>Analisis disusun pada satu model geometri yang dipakai bersama oleh seluruh metode: tinggi lereng ${slN(st.H,1)} m, sudut lereng ${slN(st.beta,1)} derajat, ${st.nLift} lift dengan lebar berm ${slN(st.bermW,1)} m dan kemiringan melintang ${slN(st.bermA,1)} derajat, panjang crest ${slN(st.crest,0)} m, panjang toe ${slN(st.toe,0)} m, panjang arah memanjang ${slN(st.L,0)} m. Tinggi per lift ${slN(a.geo.hL,2)} m.</p>
   <table>${row('Tinggi lereng H',slN(a.geo.H,2)+' m')}${row('Sudut lereng &beta;',slN(st.beta,1)+' derajat')}${row('Jumlah lift',st.nLift)}
-    ${row('Lebar berm',slN(st.bermW,1)+' m')}${row('Beban merata q',slN(st.q,0)+' kPa')}${row('Koefisien gempa k&#8341;',slN(st.kh,3))}
+    ${row('Lebar berm',slN(st.bermW,1)+' m')}${row('Beban merata q',slN(st.q,0)+' kPa')}${row('Beban kendaraan',(window.slLdTotal?slLdTotal():'&mdash;'))}${row('Koefisien gempa k&#8341;',slN(st.kh,3))}
     ${row('Mode tekanan pori',st.pore==='ru'?'r&#751; = '+slN(st.ru,2):'muka air '+Math.round(st.wt*100)+'% H')}</table>
 
   <h2>2. Hasil Analisis Stabilitas</h2>
@@ -6166,7 +6226,7 @@ function renderWord(){
 }
 
 /* ---------------- NAV / CLOCK / GUIDE ---------------- */
-const TABS=['dash','geo','titik','inv','kon','find','flow','word','kekar','sl','chat'];
+const TABS=['dash','geo','titik','inv','kon','find','flow','word','kekar','sl','eval'];
 function switchTab(name){
   $$('.nb').forEach(b=>b.classList.toggle('on',b.getAttribute('data-tab')===name));
   $$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+name));
@@ -6176,6 +6236,7 @@ function switchTab(name){
   if(name==='kekar'&&typeof kkRender==='function') kkRender();
   if(name==='sl'&&typeof slInit==='function') slInit();
   if(name==='eval'&&typeof evRender==='function') evRender();
+  if(window.__navShow) window.__navShow();
 }
 function tickClock(){
   const now=new Date();
@@ -6195,7 +6256,8 @@ function openGuide(){
     ['06 TEMUAN','F-01 sampai F-09, R-01 sampai R-09, dan matriks risiko yang tersisa.'],
     ['07 WORKFLOW','Delapan tahap alur kerja dengan keluaran, pelaksana, kendali mutu, metrik, risalah, saran, kesimpulan, dan ekspor Word.'],
     ['08 LAPORAN WORD','Satu laporan lengkap dan delapan paket. Setiap paket memuat Penjelasan Teknis, Metrik Penjelasan, Risalah Teknis, Saran Teknis, dan Kesimpulan, dengan grafik PNG.'],
-    ['09 CHATBOT','18 topik laporan plus pencarian Wikipedia; setiap jawaban bervisual, lima seksi, delapan tautan sumber, dan dapat diekspor ke Word.'],
+    ['11 EVALUASI LAPORAN','Enam laporan mingguan MMS dan Laporan Bulanan Desember diolah menjadi grafik float, kecepatan, prakiraan selesai, register risiko, parameter keamanan, risalah teknis, saran P1 sampai P3, dan kesimpulan, dengan ekspor Word dan CSV.'],
+    ['12 CHATBOT','18 topik laporan plus pencarian Wikipedia; setiap jawaban bervisual, lima seksi, delapan tautan sumber, dan dapat diekspor ke Word.'],
     ['SCREENSAVER','Globe 3D Bumi layar penuh dengan jam, tanggal Masehi dan Hijriyah, serta 30 kutipan motivasi, kata bijak, dan doa yang berganti tiap 9 detik.'],
     ['PLAY MUSIC','Pemutar musik dengan link YouTube, berkas lokal, daftar lagu tersimpan, lirik otomatis, dan mini player.'],
     ['PROGRAMMER','Tombol kontak pengembang: Facebook, Blog, dan WhatsApp.']
@@ -8639,6 +8701,326 @@ function evWord(){
   setTimeout(()=>{
     const h=document.getElementById('gzHint'); if(h&&activeOverlay()){ h.textContent='Gulir, cubit, atau tombol + \u2212 untuk zoom Bumi'; h.classList.add('on'); setTimeout(()=>h.classList.remove('on'),4200); }
   },2200);
+})();
+
+/* ===== v5.2: menu tab dapat dijangkau di semua lebar layar ===== */
+(function(){
+  function hdH(){
+    const t=document.querySelector('header.top');
+    if(t) document.documentElement.style.setProperty('--hdH',Math.round(t.getBoundingClientRect().height)+'px');
+  }
+  function navFix(){
+    const nav=document.querySelector('nav.nav'), inner=document.getElementById('navin');
+    if(!nav||!inner) return;
+    if(!nav.__fx){
+      nav.__fx=1;
+      const upd=()=>{
+        const can=inner.scrollWidth>inner.clientWidth+2;
+        nav.classList.toggle('scrollable',can);
+        nav.classList.toggle('atEnd',!can||inner.scrollLeft+inner.clientWidth>=inner.scrollWidth-4);
+      };
+      inner.addEventListener('scroll',upd,{passive:true});
+      window.addEventListener('resize',upd);
+      /* roda tetikus menggeser menu mendatar, tanpa menahan gulir halaman di ujung */
+      inner.addEventListener('wheel',e=>{
+        if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
+        if(inner.scrollWidth<=inner.clientWidth+2) return;
+        const atStart=inner.scrollLeft<=1, atEnd=inner.scrollLeft>=inner.scrollWidth-inner.clientWidth-1;
+        if((e.deltaY<0&&atStart)||(e.deltaY>0&&atEnd)) return;
+        inner.scrollLeft+=e.deltaY; e.preventDefault();
+      },{passive:false});
+      window.__navShow=function(){
+        const a=inner.querySelector('.nb.on'); if(!a) return;
+        const r=a.getBoundingClientRect(), c=inner.getBoundingClientRect();
+        if(r.left<c.left+8) inner.scrollLeft-=(c.left-r.left)+12;
+        else if(r.right>c.right-8) inner.scrollLeft+=(r.right-c.right)+12;
+        upd();
+      };
+      upd();
+    }
+    hdH();
+  }
+  const run=()=>{ navFix(); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+  window.addEventListener('load',()=>{ navFix(); hdH(); });
+  window.addEventListener('resize',hdH);
+})();
+
+/* ===== v5.3: BEBAN KENDARAAN (LV & ADT) + MUKA AIR YANG DAPAT DIGESER =====
+   Beban kendaraan bekerja pada SEMUA mode tekanan pori (r_u maupun muka air)
+   karena hanya menambah ordinat berat irisan W. Posisi beban dan muka air dapat
+   digeser langsung pada gambar penampang; FK dihitung ulang seketika. */
+
+const SLLOADS={
+  list:[
+    {key:'LV',  nm:'LV · Light Vehicle',          on:true, q:20,  B:2.5, x:null},
+    {key:'ADT', nm:'ADT · Articulated Dump Truck', on:true, q:175, B:4.0, x:null}
+  ],
+  drag:null, dragW:false, init:false, pend:false
+};
+
+function slLdGet(key){ return SLLOADS.list.find(o=>o.key===key)||null; }
+function slLdGeo(){ try{ return (SLR&&SLR.geo)||(typeof slGeo==='function'?slGeo(SL,SL.nLift):null); }catch(e){ return null; } }
+function slMaxX(){ const geo=slLdGeo(); return geo?Math.max(10,geo.rightEnd):100; }
+function slLdInit(){
+  if(SLLOADS.init) return;
+  const geo=slLdGeo(); if(!geo) return;
+  SLLOADS.list.forEach(L=>{ if(L.x==null) L.x=Math.max(0.5,geo.crestX-(L.key==='LV'?5:2)); });
+  SLLOADS.init=true;
+}
+/* tambahan beban merata (kPa) pada absis x — dipakai slSlices */
+function slAddQ(x){
+  slLdInit();
+  let q=0;
+  for(const L of SLLOADS.list){ if(L.on&&x>=L.x-L.B/2&&x<=L.x+L.B/2) q+=L.q; }
+  return q;
+}
+function slLdActive(){ return SLLOADS.list.filter(L=>L.on); }
+function slLdTotal(){
+  const a=slLdActive(); if(!a.length) return 'tidak ada beban kendaraan';
+  return a.map(L=>L.key+' '+L.q+' kPa / '+L.B.toFixed(1).replace('.',',')+' m').join(' + ');
+}
+
+/* ---------------- PANEL ---------------- */
+function slLoadPanelHtml(){
+  slLdInit();
+  const mx=Math.round(slMaxX());
+  const rows=SLLOADS.list.map(L=>{
+    const pos=(L.x==null?0:L.x);
+    return `<div class="slLd ${L.on?'on':''}">
+      <div class="slLdTop">
+        <label class="slLdSw"><input type="checkbox" data-load="${L.key}" data-f="on" ${L.on?'checked':''}><i></i></label>
+        <b>${L.key}</b><span>${L.key==='LV'?'Light Vehicle':'Articulated Dump Truck'}</span>
+      </div>
+      <div class="slLdIn">
+        <label>q<input type="number" data-load="${L.key}" data-f="q" value="${L.q}" step="5" min="0" max="400"><em>kPa</em></label>
+        <label>B<input type="number" data-load="${L.key}" data-f="B" value="${L.B}" step="0.5" min="0.5" max="20"><em>m</em></label>
+        <label>x<input type="number" data-load="${L.key}" data-f="x" value="${pos.toFixed(1)}" step="0.5" min="0" max="${mx}"><em>m</em></label>
+      </div>
+      <input type="range" class="slLdR" data-load="${L.key}" data-f="x" min="0" max="${mx}" step="0.5" value="${pos}">
+    </div>`;
+  }).join('');
+  return `<div class="slLdBox">
+    <div class="slLdHd">BEBAN KENDARAAN DI LOKASI</div>
+    ${rows}
+    <div class="slLdBtn">
+      <button type="button" data-ld="both">LV + ADT</button>
+      <button type="button" data-ld="lv">LV</button>
+      <button type="button" data-ld="adt">ADT</button>
+      <button type="button" data-ld="off">Kosongkan</button>
+    </div>
+    <div class="slLdNote">Beban aktif pada kedua mode (r&#751; maupun muka air). Geser blok beban atau garis muka air langsung pada gambar &mdash; FK dihitung ulang seketika.</div>
+  </div>`;
+}
+
+/* ---------------- HITUNG ULANG RINGAN SAAT GESER ---------------- */
+function slLiveUpdate(){
+  try{ slRecalc(); }catch(e){}
+  const strip=slId('slStrip'); if(strip) strip.innerHTML=slStripHtml();
+  const vb=slId('slVerdict');
+  if(vb&&SLL){
+    const v=SLL.verdict;
+    vb.className='slVerdict '+v.cls;
+    vb.innerHTML='<b>'+v.t+'</b><small>'+v.n+' kriteria tidak terpenuhi &middot; FK statik '+slN(SLR&&SLR.Fb)+' &middot; TARP '+(SLL.last.hw<=1?1:2)+'</small>';
+  }
+  /* sinkron nilai pada panel tanpa membangun ulang HTML */
+  const wt=slId('slWt');
+  if(wt&&SL.pore==='wt'){ const pc=Math.round(SL.wt*100); wt.value=pc; const o=slId('slWto'); if(o) o.textContent=pc+' %'; }
+  SLLOADS.list.forEach(L=>{
+    const nx=slId('slLdN'+L.key), rx=document.querySelector(`#slSide .slLdR[data-load="${L.key}"]`),
+          ix=document.querySelector(`#slSide input[data-load="${L.key}"][data-f="x"]`);
+    if(ix) ix.value=L.x.toFixed(1);
+    if(rx) rx.value=L.x;
+    if(nx) nx.textContent='x '+L.x.toFixed(1).replace('.',',')+' m';
+  });
+  slDraw();
+}
+function slLdSoon(){ if(SLLOADS.pend) return; SLLOADS.pend=true; requestAnimationFrame(()=>{ SLLOADS.pend=false; slLiveUpdate(); }); }
+
+/* ---------------- GEOMETRI LAYAR ---------------- */
+function slLdPx(){
+  const t=window.SLCTR; if(!t) return null;
+  const z=t.z||1, px=t.panX||0, py=t.panY||0, xo=t.xOff||0;
+  return {
+    t,
+    X:x=>t.w/2+((t.padL+xo+(x-t.xMin)*t.sc)-t.w/2)*z+px,
+    Y:y=>t.h/2+((t.h-t.padB-y*t.sc)-t.h/2)*z+py,
+    inv:(sx,sy)=>({x:t.xMin+(((sx-t.w/2-px)/z+t.w/2)-t.padL-xo)/t.sc,
+                   y:(t.h-t.padB-((sy-t.h/2-py)/z+t.h/2))/t.sc})
+  };
+}
+function slLdBox(L,p){
+  const geo=SLR&&SLR.geo; if(!geo) return null;
+  const x0=p.X(L.x-L.B/2), x1=p.X(L.x+L.B/2), yg=p.Y(slGroundY(L.x,geo));
+  const bw=Math.max(18,Math.abs(x1-x0));
+  return {x0:(x0+x1)/2-bw/2,x1:(x0+x1)/2+bw/2,y0:yg-20,y1:yg+2,yg,cx:(x0+x1)/2,bw};
+}
+
+/* ---------------- GAMBAR BEBAN & PEGANGAN MUKA AIR ---------------- */
+function slRound(g,x,y,w,h,r){
+  r=Math.min(r,h/2,w/2);
+  g.beginPath();
+  g.moveTo(x+r,y); g.lineTo(x+w-r,y); g.quadraticCurveTo(x+w,y,x+w,y+r);
+  g.lineTo(x+w,y+h-r); g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  g.lineTo(x+r,y+h); g.quadraticCurveTo(x,y+h,x,y+h-r);
+  g.lineTo(x,y+r); g.quadraticCurveTo(x,y,x+r,y); g.closePath();
+}
+function slDrawLoads(g,X,Y,geo,w,h){
+  if(!SLR||!geo) return;
+  slLdInit();
+  const p=slLdPx(); if(!p) return;
+  /* --- muka air: pegangan geser --- */
+  const wy=Y(SL.wt*geo.crestY);
+  if(wy>0&&wy<h){
+    const ind=SL.pore!=='wt';
+    const txt='\u21D5 '+(SL.wt*100).toFixed(0)+'%';
+    g.font='700 9.4px Inter,sans-serif';
+    const tw=g.measureText(txt).width+16;
+    const bx=Math.min(X(geo.rightEnd)-tw-4,w-tw-6), by=Math.max(2,wy-17);
+    g.fillStyle=ind?'rgba(30,41,59,.92)':'rgba(8,47,73,.94)';
+    g.strokeStyle=ind?'rgba(148,163,184,.75)':'rgba(56,189,248,.9)';
+    g.lineWidth=1.2; slRound(g,bx,by,tw,15,7); g.fill(); g.stroke();
+    g.fillStyle=ind?'#cbd5e1':'#7dd3fc'; g.textAlign='center'; g.textBaseline='middle';
+    g.fillText(txt,bx+tw/2,by+8);
+    g.textAlign='left'; g.textBaseline='alphabetic';
+    if(SLLOADS.dragW){ g.strokeStyle='#fff'; g.lineWidth=2; slRound(g,bx-2,by-2,tw+4,19,8); g.stroke(); }
+    slReg(bx,by,tw,15,'Muka air tanah \u2014 dapat digeser',
+      'Tarik garis ini ke atas atau ke bawah untuk mengubah muka air. Faktor keamanan dihitung ulang seketika. '+
+      (ind?'Mode saat ini r_u; menggeser garis akan memindahkan mode ke muka air.':'Mode muka air aktif.'));
+  }
+  /* --- blok beban --- */
+  SLLOADS.list.forEach(L=>{
+    if(!L.on) return;
+    const b=slLdBox(L,p); if(!b) return;
+    const act=SLLOADS.drag===L.key;
+    const bh=15, top=b.yg-bh-4;
+    const grd=g.createLinearGradient(0,top,0,b.yg);
+    grd.addColorStop(0,act?'#fef3c7':'#fcd34d');
+    grd.addColorStop(1,act?'#f59e0b':'#d97706');
+    g.fillStyle=grd; g.strokeStyle=act?'#fffbeb':'rgba(12,20,32,.65)'; g.lineWidth=act?2:1.2;
+    slRound(g,b.cx-b.bw/2,top,b.bw,bh,4); g.fill(); g.stroke();
+    /* roda */
+    g.fillStyle='rgba(12,20,32,.85)';
+    const rw=Math.max(3,Math.min(5,b.bw/8));
+    [-0.28,0.28].forEach(f=>{ g.beginPath(); g.arc(b.cx+b.bw*f,b.yg-1,rw,0,7); g.fill(); });
+    /* panah beban ke permukaan */
+    g.strokeStyle=act?'#fde68a':'rgba(251,191,36,.85)'; g.lineWidth=1.4;
+    [-0.3,0,0.3].forEach(f=>{
+      const ax=b.cx+b.bw*f;
+      g.beginPath(); g.moveTo(ax,b.yg-6); g.lineTo(ax,b.yg-1); g.stroke();
+      g.beginPath(); g.moveTo(ax-2.4,b.yg-3.6); g.lineTo(ax,b.yg-1); g.lineTo(ax+2.4,b.yg-3.6); g.stroke();
+    });
+    /* label */
+    const lbl=L.key+' '+L.q+' kPa \u00b7 B '+L.B.toFixed(1).replace('.',',')+' m';
+    g.font='700 9.2px Inter,sans-serif';
+    const lw=g.measureText(lbl).width+12;
+    const lx=Math.max(2,Math.min(w-lw-2,b.cx-lw/2)), ly=top-16;
+    g.fillStyle=act?'rgba(120,53,15,.95)':'rgba(12,20,32,.86)';
+    g.strokeStyle=act?'#fde68a':'rgba(251,191,36,.6)'; g.lineWidth=1;
+    slRound(g,lx,ly,lw,14,6); g.fill(); g.stroke();
+    g.fillStyle=act?'#fef3c7':'#fcd34d'; g.textAlign='center'; g.textBaseline='middle';
+    g.fillText(lbl,lx+lw/2,ly+7.5);
+    g.fillStyle='rgba(251,191,36,.95)'; g.fillText('\u21D4',lx+lw+7,ly+7.5);
+    g.textAlign='left'; g.textBaseline='alphabetic';
+    slReg(b.cx-b.bw/2,ly,Math.max(lw,b.bw),b.yg-ly,L.nm+' \u2014 dapat digeser',
+      'Beban '+L.q+' kPa selebar '+L.B.toFixed(1)+' m pada x '+L.x.toFixed(1)+' m dari kaki crest. Tarik blok ini mendatar untuk memindahkannya; FK dihitung ulang seketika.');
+  });
+}
+
+/* ---------------- GESER PADA KANVAS ---------------- */
+function slDragActive(){ return !!(SLLOADS.drag||SLLOADS.dragW); }
+function slGrabAt(sx,sy){
+  const p=slLdPx(); if(!p||!SLR||!SLR.geo) return false;
+  slLdInit();
+  /* pilih blok terdekat bila dua blok saling berdekatan */
+  let best=null,bd=1e9;
+  for(const L of SLLOADS.list){
+    if(!L.on) continue;
+    const b=slLdBox(L,p); if(!b) continue;
+    if(sx>=b.x0-6&&sx<=b.x1+6&&sy>=b.y0-14&&sy<=b.y1+6){
+      const d=Math.abs(sx-b.cx);
+      if(d<bd){ bd=d; best=L.key; }
+    }
+  }
+  if(best){ SLLOADS.drag=best; SLLOADS.dragW=false; slDraw(); return true; }
+  const wy=p.Y(SL.wt*SLR.geo.crestY);
+  if(Math.abs(sy-wy)<=13&&sx>=p.X(p.t.xMin)&&sx<=p.X(SLR.geo.rightEnd)+40){
+    SLLOADS.dragW=true; SLLOADS.drag=null;
+    if(SL.pore!=='wt'){
+      SL.pore='wt';
+      if(typeof toast==='function') toast('Mode dipindah ke Muka Air: garis dapat digeser pada gambar.');
+      slRender();
+    } else slDraw();
+    return true;
+  }
+  return false;
+}
+function slDragMove(sx,sy){
+  const p=slLdPx(); if(!p||!SLR||!SLR.geo) return;
+  const m=p.inv(sx,sy);
+  if(SLLOADS.drag){
+    const L=slLdGet(SLLOADS.drag); if(!L) return;
+    L.x=Math.max(-4,Math.min(slMaxX(),m.x));
+    slLdSoon();
+  }else if(SLLOADS.dragW){
+    SL.wt=Math.max(0,Math.min(1.15,m.y/Math.max(1e-6,SLR.geo.crestY)));
+    slLdSoon();
+  }
+}
+function slDragEnd(){
+  if(!slDragActive()) return;
+  SLLOADS.drag=null; SLLOADS.dragW=false;
+  slRecalc(); slRender();
+}
+
+/* ---------------- BIND PANEL ---------------- */
+function slLdBind(){
+  const side=slId('slSide'); if(!side||side.__ld) return; side.__ld=1;
+  const val=e=>{
+    const el=e.target; if(!el||!el.dataset||!el.dataset.load) return null;
+    return {key:el.dataset.load, f:el.dataset.f, el};
+  };
+  const apply=(o)=>{
+    const L=slLdGet(o.key); if(!L) return;
+    if(o.f==='on'){ L.on=!!o.el.checked; slRecalc(); slRender(); return; }
+    const v=parseFloat(o.el.value);
+    if(!isFinite(v)) return;
+    if(o.f==='q') L.q=Math.max(0,Math.min(400,v));
+    if(o.f==='B') L.B=Math.max(0.5,Math.min(20,v));
+    if(o.f==='x') L.x=Math.max(-4,Math.min(slMaxX(),v));
+    /* sinkron pasangan input tanpa membangun ulang panel */
+    side.querySelectorAll(`[data-load="${L.key}"][data-f="${o.f}"]`).forEach(x=>{ if(x!==o.el) x.value=(o.f==='x'?L.x.toFixed(1):L[o.f]); });
+    slLiveUpdate();
+  };
+  side.addEventListener('input',e=>{ const o=val(e); if(o) apply(o); });
+  side.addEventListener('change',e=>{ const o=val(e); if(o&&o.f==='on') apply(o); });
+  side.addEventListener('click',e=>{
+    const b=e.target.closest('[data-ld]'); if(!b) return;
+    e.preventDefault();
+    const a=b.getAttribute('data-ld');
+    SLLOADS.list.forEach(L=>{ L.on=(a==='both')||(a==='lv'&&L.key==='LV')||(a==='adt'&&L.key==='ADT'); });
+    slRecalc(); slRender();
+  });
+  /* kursor petunjuk saat di atas beban atau garis muka air */
+  const cv=slId('slCv');
+  if(cv){
+    cv.addEventListener('mousemove',e=>{
+      if(slDragActive()) return;
+      const r=cv.getBoundingClientRect(), p=slLdPx();
+      if(!p||!SLR||!SLR.geo) return;
+      const sx=e.clientX-r.left, sy=e.clientY-r.top;
+      let hit=false;
+      SLLOADS.list.forEach(L=>{ if(!L.on) return; const b=slLdBox(L,p);
+        if(b&&sx>=b.x0-8&&sx<=b.x1+8&&sy>=b.y0-14&&sy<=b.y1+6) hit=true; });
+      if(Math.abs(sy-p.Y(SL.wt*SLR.geo.crestY))<=13) hit=true;
+      cv.style.cursor=hit?'grab':'';
+    });
+  }
+}
+(function(){
+  const go=()=>{ try{ slLdBind(); }catch(e){} };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+  setTimeout(go,1500); setTimeout(go,4000);
 })();
 
 </script>
