@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>GEOLOGI COMMAND CENTRE PRO v5.5 — Laporan Teknis Geologi, Evaluasi Progres Konstruksi Bendungan No. 5 &amp; 6A, Tujuh Bukit</title>
+<title>GEOLOGI COMMAND CENTRE PRO v5.6 — Laporan Teknis Geologi, Evaluasi Progres Konstruksi Bendungan No. 5 &amp; 6A, Tujuh Bukit</title>
 <meta name="description" content="Aplikasi penjelas Laporan Teknis Geologi Bendungan No. 5 dan No. 6A, Tujuh Bukit – PT Bumi Suksesindo: boot dan screensaver 3D Bumi dengan tanggal Masehi dan Hijriyah, peta titik bor dan SPT, workflow, metrik, risalah, saran, kesimpulan, ekspor Word, chatbot pintar mengapung, dan Play Music." />
 <meta name="theme-color" content="#04101c" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304101c'/%3E%3Cpath d='M8 44 L20 26 L30 36 L40 18 L56 44 Z' fill='%2310b981' opacity='0.9'/%3E%3Ccircle cx='46' cy='16' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
@@ -1451,6 +1451,24 @@ html:not(.dark) #hClock b,body.light #hClock b{filter:none}
 #fabDock.hid .fabRow{gap:0}
 @media(max-width:520px){#fabDock .fabRow{gap:8px}}
 
+/* ---- 10. Tombol layar penuh: header + melayang di atas Play Music (v5.6) ---- */
+#fsFab{border-radius:50%;cursor:pointer;display:grid;place-items:center;border:1px solid rgba(167,139,250,.55);
+  background:radial-gradient(circle at 32% 28%,#7c3aed,#1a1033 74%);color:#ede9fe;
+  box-shadow:0 14px 38px rgba(0,0,0,.55),0 0 22px rgba(139,92,246,.38)}
+#fsFab svg{width:24px;height:24px}
+#fsFab:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 30px rgba(167,139,250,.6)}
+#fsFab:active{transform:scale(.94)}
+#fsFab.on{background:radial-gradient(circle at 32% 28%,#b45309,#2a1607 74%);border-color:rgba(251,191,36,.6);color:#fef3c7;
+  box-shadow:0 14px 38px rgba(0,0,0,.55),0 0 24px rgba(245,158,11,.45)}
+#fabDock #fsFab{position:relative;right:auto;bottom:auto;margin:0;width:56px;height:56px;transition:.26s cubic-bezier(.2,.8,.3,1)}
+@media(max-width:640px){#fabDock #fsFab{width:50px;height:50px}}
+#btnFs.on{background:rgba(245,158,11,.22);border-color:rgba(245,158,11,.55);color:#fcd34d}
+#btnFs .fsIco{display:inline-flex}
+#btnFs .fsIco svg{width:15px;height:15px}
+html.fsFake,html.fsFake body{height:100%;overflow:hidden}
+html.fsFake body{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+html.fsFake #pageFoot,html.fsFake footer.foot{display:none}
+
 </style>
 </head>
 <body>
@@ -1509,7 +1527,7 @@ html:not(.dark) #hClock b,body.light #hClock b{filter:none}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20"/><path d="M3 19 9 8l4 6 3-4 5 9"/><circle cx="18" cy="5" r="2.2"/></svg>
       </div>
       <div style="min-width:0">
-        <div class="bname">GEOLOGI <span class="grad">COMMAND CENTRE</span> <span class="mono" style="font-size:9px;color:var(--amber)">v5.5</span></div>
+        <div class="bname">GEOLOGI <span class="grad">COMMAND CENTRE</span> <span class="mono" style="font-size:9px;color:var(--amber)">v5.6</span></div>
         <div class="bsub">Laporan Teknis Geologi &middot; Dam 5 &amp; 6A &middot; Tujuh Bukit &ndash; PT Bumi Suksesindo</div>
       </div>
     </div>
@@ -1530,6 +1548,10 @@ html:not(.dark) #hClock b,body.light #hClock b{filter:none}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>Programmer</button>
     <button class="tbtn" id="btnMusic" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Play Music</button>
+    <button class="tbtn tbtnIco" id="btnFs" type="button" aria-label="Layar penuh" aria-pressed="false"
+            data-tip="<b>Layar penuh</b> menampilkan aplikasi tanpa bilah peramban. Tekan F atau tombol yang sama untuk keluar.">
+      <span class="fsIco" data-fsico></span>
+    </button>
   </div>
 </header>
 
@@ -2333,6 +2355,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;heigh
 }
 </style>
 
+<button id="fsFab" type="button" title="Layar penuh (F)" aria-label="Layar penuh" aria-pressed="false"
+        data-tip="<b>Layar penuh</b><br>Menampilkan aplikasi tanpa bilah peramban. Tekan F atau tombol ini untuk keluar.">
+  <span class="fsIco" data-fsico></span>
+</button>
 <button id="musicFab" type="button" title="Play Music (M)" aria-label="Buka Play Music">
   <span class="ring"></span><span class="ring r2"></span>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
@@ -8133,7 +8159,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   // ---- DOCK MELAYANG: CHAT DI BAWAH, PLAY MUSIC DI ATASNYA, BISA DISEMBUNYIKAN ----
   const dock=$('#fabDock'), mf=$('#musicFab');
-  if(dock&&mf){ (function(){ const row=document.createElement('div'); row.className='fabRow'; dock.insertBefore(row,$('#chatFab')); row.appendChild(mf); row.appendChild($('#chatFab')); })(); mf.addEventListener('click',()=>mpOpen()); }
+  if(dock&&mf){ (function(){ const row=document.createElement('div'); row.className='fabRow'; dock.insertBefore(row,$('#chatFab')); const fsb=$('#fsFab'); if(fsb) row.appendChild(fsb); row.appendChild(mf); row.appendChild($('#chatFab')); })(); mf.addEventListener('click',()=>mpOpen()); }
   const tg=$('#fabToggle');
   if(tg&&dock){
     const saved=localStorage.getItem('gcc_fab_hidden')==='1';
@@ -9023,6 +9049,76 @@ function slLdBind(){
   const go=()=>{ try{ slLdBind(); }catch(e){} };
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
   setTimeout(go,1500); setTimeout(go,4000);
+})();
+
+/* ================= TOMBOL LAYAR PENUH (v5.6) ================= */
+(function(){
+  const DOC=document, EL=DOC.documentElement, BODY=DOC.body;
+  const I_EXP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const I_CON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  const fsEl=()=>DOC.fullscreenElement||DOC.webkitFullscreenElement||DOC.mozFullScreenElement||DOC.msFullscreenElement||null;
+  const fakeOn=()=>EL.classList.contains('fsFake');
+  const active=()=>!!(fsEl()||fakeOn());
+  function paint(){
+    const on=active();
+    DOC.querySelectorAll('[data-fsico]').forEach(e=>{ e.innerHTML=on?I_CON:I_EXP; });
+    ['btnFs','fsFab'].forEach(id=>{ const b=DOC.getElementById(id); if(b){ b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); } });
+  }
+  function redraw(){ setTimeout(()=>{ window.dispatchEvent(new Event('resize')); if(window.slDraw) try{slDraw();}catch(e){} },140); }
+  function fakeEnter(){
+    EL.classList.add('fsFake'); BODY.classList.add('fsFake'); paint(); redraw();
+    if(window.toast) toast('Layar penuh semu aktif. Tekan Esc atau tombol layar penuh untuk keluar.');
+  }
+  function fakeExit(){ EL.classList.remove('fsFake'); BODY.classList.remove('fsFake'); paint(); redraw(); }
+  function enter(){
+    let p=null;
+    try{
+      if(EL.requestFullscreen) p=EL.requestFullscreen({navigationUI:'hide'});
+      else if(EL.webkitRequestFullscreen) p=EL.webkitRequestFullscreen();
+      else if(EL.mozRequestFullScreen) p=EL.mozRequestFullScreen();
+      else if(EL.msRequestFullscreen) p=EL.msRequestFullscreen();
+    }catch(e){}
+    const done=()=>{ setTimeout(()=>{ if(!active()) fakeEnter(); else { paint(); redraw(); } },280); };
+    if(p&&typeof p.then==='function') p.then(done).catch(()=>{ if(!active()) fakeEnter(); });
+    else done();
+  }
+  function exit(){
+    let p=null;
+    try{
+      if(DOC.exitFullscreen) p=DOC.exitFullscreen();
+      else if(DOC.webkitExitFullscreen) p=DOC.webkitExitFullscreen();
+      else if(DOC.mozCancelFullScreen) p=DOC.mozCancelFullScreen();
+      else if(DOC.msExitFullscreen) p=DOC.msExitFullscreen();
+    }catch(e){}
+    if(fakeOn()) fakeExit();
+    const done=()=>setTimeout(()=>{ if(fakeOn()) fakeExit(); paint(); redraw(); },280);
+    if(p&&typeof p.then==='function') p.then(done).catch(done); else done();
+  }
+  function toggle(){ active()?exit():enter(); }
+  window.fsToggle=toggle;
+  window.fsActive=active;
+  ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(ev=>DOC.addEventListener(ev,()=>{ paint(); redraw(); }));
+
+  /* mode semu: gulir tetap bisa, dan pindah tab mengembalikan gulir ke atas */
+  DOC.addEventListener('click',e=>{
+    const nb=e.target.closest&&e.target.closest('.nb');
+    if(nb&&fakeOn()){ BODY.scrollTop=0; }
+  },true);
+  function bind(){
+    ['btnFs','fsFab'].forEach(id=>{
+      const b=DOC.getElementById(id);
+      if(b&&!b.__fs){ b.__fs=1; b.addEventListener('click',e=>{ e.preventDefault(); toggle(); }); }
+    });
+    paint();
+  }
+  if(DOC.readyState==='loading') DOC.addEventListener('DOMContentLoaded',bind); else bind();
+  setTimeout(bind,900);
+  DOC.addEventListener('keydown',e=>{
+    const t=e.target||{};
+    if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||'')||t.isContentEditable) return;
+    if(e.key==='Escape'&&fakeOn()){ fakeExit(); return; }
+    if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ e.preventDefault(); toggle(); }
+  });
 })();
 
 </script>
