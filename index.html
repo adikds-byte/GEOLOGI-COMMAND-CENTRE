@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>GEOLOGI COMMAND CENTRE PRO v5.6 — Laporan Teknis Geologi, Evaluasi Progres Konstruksi Bendungan No. 5 &amp; 6A, Tujuh Bukit</title>
+<title>GEOLOGI COMMAND CENTRE PRO v5.7 — Laporan Teknis Geologi, Evaluasi Progres Konstruksi Bendungan No. 5 &amp; 6A, Tujuh Bukit</title>
 <meta name="description" content="Aplikasi penjelas Laporan Teknis Geologi Bendungan No. 5 dan No. 6A, Tujuh Bukit – PT Bumi Suksesindo: boot dan screensaver 3D Bumi dengan tanggal Masehi dan Hijriyah, peta titik bor dan SPT, workflow, metrik, risalah, saran, kesimpulan, ekspor Word, chatbot pintar mengapung, dan Play Music." />
 <meta name="theme-color" content="#04101c" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304101c'/%3E%3Cpath d='M8 44 L20 26 L30 36 L40 18 L56 44 Z' fill='%2310b981' opacity='0.9'/%3E%3Ccircle cx='46' cy='16' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
@@ -1469,6 +1469,59 @@ html.fsFake,html.fsFake body{height:100%;overflow:hidden}
 html.fsFake body{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 html.fsFake #pageFoot,html.fsFake footer.foot{display:none}
 
+/* ---- 11. Evaluasi Cuaca Harian di samping frame Windy (v5.7) ---- */
+.wxRow{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:stretch}
+@media(max-width:1020px){.wxRow{grid-template-columns:1fr}}
+.wxRow>.card{display:flex;flex-direction:column;height:100%;min-width:0}
+.wxRow .windyBox{flex:1 1 auto;height:auto;min-height:340px;max-height:none}
+.wxRow .wxFoot{margin-top:auto}
+.wxCard .wxChip{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;padding:3px 9px;border-radius:999px;
+  border:1px solid rgba(56,189,248,.45);background:rgba(56,189,248,.14);color:var(--cyan)}
+.wxSite{font-family:var(--mono);font-size:10px;color:var(--mut);letter-spacing:.04em;margin:-2px 0 10px}
+.wxNow{display:grid;gap:10px}
+.wxBig{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(4,16,28,.55)}
+.wxBig .wxIc{font-size:30px;line-height:1}
+.wxBig b{display:block;font-size:24px;letter-spacing:-.02em}
+.wxBig span{font-size:11.5px;color:var(--mut)}
+.wxKpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wxKpi>div{padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(8,24,38,.6)}
+.wxKpi i{display:block;font-style:normal;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.wxKpi b{display:block;font-family:var(--mono);font-size:13px;margin-top:2px}
+.wxKpi span{display:block;font-size:9.5px;color:var(--mut);margin-top:1px}
+.wxToday{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;color:var(--mut);padding:2px 2px 0}
+.wxToday b{color:var(--txt,#e2eef7);font-family:var(--mono)}
+.wxHd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 8px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.wxHd span{font-family:var(--mono);font-size:9px;font-weight:400;color:var(--mut);letter-spacing:.02em;text-transform:none}
+.wxBars{display:flex;align-items:flex-end;gap:3px;height:86px;padding:6px 8px 0;border-radius:10px;border:1px solid var(--line);background:rgba(4,16,28,.45)}
+.wxBar{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:100%;min-width:0}
+.wxBar i{width:100%;max-width:14px;border-radius:3px 3px 1px 1px;display:block}
+.wxBar .wxBv{font-family:var(--mono);font-size:7.5px;color:var(--mut);height:9px}
+.wxBar em{font-style:normal;font-family:var(--mono);font-size:7.5px;color:var(--mut);height:10px}
+.wxTb{width:100%;border-collapse:collapse;font-size:11px}
+.wxTb th{font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:600;text-align:right;padding:4px 5px;border-bottom:1px solid var(--line)}
+.wxTb th:first-child,.wxTb td:first-child{text-align:left}
+.wxTb td{padding:5px;border-bottom:1px solid rgba(125,211,252,.1);text-align:right;vertical-align:middle}
+.wxTb td:first-child b{display:block;font-size:11px}
+.wxTb td:first-child i{display:block;font-style:normal;font-family:var(--mono);font-size:9px;color:var(--mut)}
+.wxTb .wxTd{text-align:left;font-size:10.5px;white-space:nowrap}
+.wxEval{margin-top:14px;display:grid;gap:9px}
+.wxVerdict{border:1px solid;border-radius:11px;padding:9px 11px;display:grid;gap:2px}
+.wxVerdict b{font-size:12px}
+.wxVerdict span{font-size:11px;color:var(--mut)}
+.wxBlk{border-left:2px solid rgba(56,189,248,.4);padding:1px 0 1px 10px}
+.wxBlk b{display:block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan);margin-bottom:3px}
+.wxBlk ul{margin:0;padding-left:14px;display:grid;gap:3px}
+.wxBlk li,.wxBlk p{margin:0;font-size:11.5px;line-height:1.5;color:var(--mut)}
+.wxWarn{font-size:10.5px;line-height:1.5;padding:8px 10px;border-radius:9px;border:1px dashed rgba(245,158,11,.5);
+  background:rgba(245,158,11,.09);color:#fcd34d}
+.wxFoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:9px;border-top:1px solid var(--line)}
+.wxFoot button{border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:var(--cyan);border-radius:8px;
+  padding:5px 11px;font-size:10.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.wxFoot button:hover{background:rgba(56,189,248,.22)}
+.wxFoot span{font-family:var(--mono);font-size:9px;color:var(--mut);letter-spacing:.02em}
+@media(max-width:520px){.wxKpi{grid-template-columns:repeat(2,minmax(0,1fr))}.wxBig b{font-size:21px}}
+.wxNoData{font-size:11px;color:var(--mut);padding:14px 12px;border-radius:10px;border:1px dashed var(--line);background:rgba(4,16,28,.45);text-align:center}
+
 </style>
 </head>
 <body>
@@ -1527,7 +1580,7 @@ html.fsFake #pageFoot,html.fsFake footer.foot{display:none}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20"/><path d="M3 19 9 8l4 6 3-4 5 9"/><circle cx="18" cy="5" r="2.2"/></svg>
       </div>
       <div style="min-width:0">
-        <div class="bname">GEOLOGI <span class="grad">COMMAND CENTRE</span> <span class="mono" style="font-size:9px;color:var(--amber)">v5.6</span></div>
+        <div class="bname">GEOLOGI <span class="grad">COMMAND CENTRE</span> <span class="mono" style="font-size:9px;color:var(--amber)">v5.7</span></div>
         <div class="bsub">Laporan Teknis Geologi &middot; Dam 5 &amp; 6A &middot; Tujuh Bukit &ndash; PT Bumi Suksesindo</div>
       </div>
     </div>
@@ -1681,6 +1734,16 @@ html.fsFake #pageFoot,html.fsFake footer.foot{display:none}
         <h3><span class="ic">&#9673;</span>Rincian Titik Terpilih</h3>
         <div id="titikDetail"></div>
       </div>
+    </div>
+  </div>
+
+  <div class="grid wxRow">
+    <div class="card wxCard">
+      <h3><span class="ic" style="background:rgba(56,189,248,.16);color:var(--cyan)">&#9728;</span>Evaluasi Cuaca Harian
+        <span class="wxChip" id="wxChip">memuat&hellip;</span></h3>
+      <div class="wxSite">Tumpak Pitu &middot; Banyuwangi &middot; 8,5985&deg; LS / 114,0585&deg; BT &middot; elevasi &plusmn;350 m &middot; WIB</div>
+      <div id="wxCard"></div>
+    </div>
       <div class="card">
         <h3><span class="ic">&#9729;</span>Radar Cuaca Windy<span style="margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--mut)">LIVE</span></h3>
         <div class="windyTool">
@@ -1695,7 +1758,6 @@ html.fsFake #pageFoot,html.fsFake footer.foot{display:none}
         </div></div>
         <div class="mut" style="font-size:11.3px;margin-top:8px">Sumber: embed.windy.com, produk ECMWF, elevasi permukaan. Butuh koneksi internet.</div>
       </div>
-    </div>
   </div>
 
   <div class="grid g2" style="margin-top:12px">
@@ -9119,6 +9181,201 @@ function slLdBind(){
     if(e.key==='Escape'&&fakeOn()){ fakeExit(); return; }
     if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){ e.preventDefault(); toggle(); }
   });
+})();
+
+/* ================= EVALUASI CUACA HARIAN — TUMPAK PITU, BANYUWANGI (v5.7) ================= */
+(function(){
+  const LAT=-8.5985, LON=114.0585, TZ='Asia/Jakarta';
+  const WX={on:false,data:null,stamp:null};
+  const $=id=>document.getElementById(id);
+  const WMO={
+    0:['Cerah','\u2600',0],1:['Cerah berawan','\u{1F324}',0],2:['Berawan','\u26C5',1],3:['Mendung','\u2601',1],
+    45:['Kabut','\u{1F32B}',2],48:['Kabut beku','\u{1F32B}',2],
+    51:['Gerimis ringan','\u{1F326}',2],53:['Gerimis','\u{1F326}',2],55:['Gerimis lebat','\u{1F326}',3],
+    56:['Gerimis beku','\u{1F327}',3],57:['Gerimis beku lebat','\u{1F327}',3],
+    61:['Hujan ringan','\u{1F327}',3],63:['Hujan sedang','\u{1F327}',4],65:['Hujan lebat','\u{1F327}',5],
+    66:['Hujan beku','\u{1F328}',5],67:['Hujan beku lebat','\u{1F328}',5],
+    71:['Salju ringan','\u{1F328}',3],73:['Salju','\u{1F328}',4],75:['Salju lebat','\u{1F328}',5],77:['Butir salju','\u{1F328}',3],
+    80:['Hujan lokal ringan','\u{1F326}',3],81:['Hujan lokal sedang','\u{1F327}',4],82:['Hujan lokal lebat','\u26C8',5],
+    85:['Hujan salju lokal','\u{1F328}',4],86:['Hujan salju lebat','\u{1F328}',5],
+    95:['Hujan guntur','\u26C8',5],96:['Guntur + hujan es','\u26C8',5],99:['Guntur + hujan es lebat','\u26C8',5]
+  };
+  const wmo=c=>WMO[c]||['Tidak diketahui','\u2601',1];
+  const LV=[
+    {k:'BAIK',c:'#10b981',bg:'rgba(16,185,129,.15)',t:'Cuaca mendukung pekerjaan lapangan sepanjang hari.'},
+    {k:'PERHATIAN',c:'#38bdf8',bg:'rgba(56,189,248,.15)',t:'Cuaca umumnya baik, waspadai perubahan sore hari.'},
+    {k:'WASPADA',c:'#f59e0b',bg:'rgba(245,158,11,.16)',t:'Hujan berpeluang mengganggu sebagian pekerjaan.'},
+    {k:'BAHAYA',c:'#fb7185',bg:'rgba(251,113,133,.16)',t:'Hujan lebat atau guntur, pekerjaan lapangan berisiko.'}
+  ];
+  const nf=(v,d=0)=>(v==null||isNaN(v))?'&ndash;':Number(v).toFixed(d).replace('.',',');
+  const hari=t=>['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][t.getDay()];
+  const tgl=t=>t.getDate()+'/'+(t.getMonth()+1);
+
+  function levelOf(rain,prob,gust,code){
+    const sev=wmo(code)[2];
+    let s=0;
+    if(rain>=40) s+=3; else if(rain>=20) s+=2; else if(rain>=5) s+=1;
+    if(prob>=80) s+=2; else if(prob>=60) s+=1;
+    if(gust>=45) s+=2; else if(gust>=30) s+=1;
+    if(sev>=5) s+=2; else if(sev>=4) s+=1;
+    if(s>=5) return LV[3]; if(s>=3) return LV[2]; if(s>=1) return LV[1]; return LV[0];
+  }
+  function impacts(rain,prob,gust,sev){
+    const out=[];
+    if(rain>=20) out.push('Akses jalan tambang licin dan berlumpur, ritase kendaraan turun dan waktu tempuh naik.');
+    else if(rain>=5) out.push('Jalan angkut mulai licin di tanjakan, kurangi kecepatan dan jaga jarak.');
+    else out.push('Jalan angkut kering, akses ke lokasi bor dan titik pengamatan lancar.');
+    if(prob>=60) out.push('Risiko penundaan pengeboran dan pengambilan sampel di luar ruang; siapkan terpal penutup lubang bor.');
+    else out.push('Jadwal pengeboran dan logging inti bor dapat berjalan sesuai rencana.');
+    if(gust>=30) out.push('Angin kencang: batasi pengangkatan tiang bor dan pekerjaan di ketinggian.');
+    if(sev>=4) out.push('Hujan guntur: hentikan pekerjaan di area terbuka dan jauh dari alat berat serta tiang logam.');
+    if(rain<5&&prob<40) out.push('Debu di jalan angkut meningkat, siram jalan secara berkala.');
+    return out;
+  }
+  function geotech(rain){
+    if(rain>=40) return 'Infiltrasi besar menaikkan muka air tanah dan tekanan pori pada lereng serta dinding galian. Kuat geser turun, faktor keamanan lereng sementara dapat turun 10&ndash;20%. Periksa drainase, paritan, dan pompa sump.';
+    if(rain>=20) return 'Tekanan pori naik pada lapisan lempung dan batuan lapuk. Awasi retakan tarik di crest lereng dan rembesan pada kaki lereng; catat perubahan muka air pada piezometer.';
+    if(rain>=5) return 'Pembasahan permukaan menurunkan kohesi semu tanah lepas. Bersihkan paritan dan pastikan permukaan jalan angkut tetap bercamber.';
+    return 'Infiltrasi minimal, kondisi lereng relatif stabil. Debu halus dapat menutup paritan, bersihkan sebelum hujan berikutnya.';
+  }
+  function plan(rain,prob,gust){
+    if(rain>=20||prob>=80) return 'Prioritas P1: pekerjaan dalam ruang dan pengolahan data. P2: pengeboran hanya di jeda hujan, lubang bor selalu ditutup. P3: pengecekan lereng dan drainase 2 kali sehari.';
+    if(rain>=5||prob>=60) return 'Prioritas P1: pengeboran pagi sampai siang, target selesai sebelum hujan sore. P2: siapkan terpal dan pompa portabel. P3: cek kestabilan lereng setelah hujan.';
+    return 'Prioritas P1: kejar target pengeboran dan pengambilan sampel sepanjang hari. P2: pemeliharaan jalan dan paritan. P3: pengamatan berkala tetap dilakukan.';
+  }
+
+  function shell(){
+    return `<div class="wxNow" id="wxNow"></div><div class="wxHour" id="wxHour"></div>
+            <div class="wxDays" id="wxDays"></div><div class="wxEval" id="wxEval"></div>
+            <div class="wxFoot"><button type="button" id="wxRefresh">Perbarui data</button><span id="wxStamp"></span></div>`;
+  }
+
+  function render(d,offline){
+    const cur=d.current||{}, daily=d.daily||{}, hr=d.hourly||{};
+    const code=cur.weather_code, w=wmo(code);
+    const rainToday=(daily.precipitation_sum||[])[0]||0;
+    const probToday=(daily.precipitation_probability_max||[])[0]||0;
+    const gustToday=(daily.wind_speed_10m_max||[])[0]||0;
+    const lv=levelOf(rainToday,probToday,gustToday,code);
+    const chip=$('wxChip');
+    if(chip){ chip.textContent=lv.k+' \u00B7 '+w[0]; chip.style.background=lv.bg; chip.style.color=lv.c; chip.style.borderColor=lv.c+'66'; }
+
+    const now=$('wxNow');
+    if(now) now.innerHTML=`
+      <div class="wxBig"><div class="wxIc" style="color:${lv.c}">${w[1]}</div>
+        <div><b>${nf(cur.temperature_2m,1)}&deg;C</b><span>terasa ${nf(cur.apparent_temperature,1)}&deg;C &middot; ${w[0]}</span></div></div>
+      <div class="wxKpi">
+        <div><i>Kelembapan</i><b>${nf(cur.relative_humidity_2m)}%</b></div>
+        <div><i>Angin</i><b>${nf(cur.wind_speed_10m)} km/j</b><span>hembusan ${nf(cur.wind_gusts_10m)} km/j</span></div>
+        <div><i>Hujan 1 jam</i><b>${nf(cur.precipitation,1)} mm</b></div>
+        <div><i>Awan</i><b>${nf(cur.cloud_cover)}%</b></div>
+      </div>
+      <div class="wxToday"><span>Hujan hari ini <b>${nf(rainToday,1)} mm</b></span><span>Peluang <b>${nf(probToday)}%</b></span>
+        <span>Angin maks <b>${nf(gustToday)} km/j</b></span><span>Matahari <b>${(daily.sunrise||[''])[0].slice(11,16)} / ${(daily.sunset||[''])[0].slice(11,16)}</b></span></div>`;
+
+    // grafik hujan per jam 24 jam ke depan
+    const box=$('wxHour');
+    if(box&&hr.time){
+      const nowT=Date.now();
+      let idx=hr.time.findIndex(t=>new Date(t).getTime()>=nowT-3600e3);
+      if(idx<0) idx=0;
+      const sl=hr.time.slice(idx,idx+24), pr=(hr.precipitation||[]).slice(idx,idx+24), pp=(hr.precipitation_probability||[]).slice(idx,idx+24);
+      const mx=Math.max(1,...pr);
+      const bars=sl.map((t,i)=>{
+        const h=new Date(t).getHours(), v=pr[i]||0, p=pp[i]||0;
+        const hh=Math.max(3,Math.round(v/mx*58));
+        const col=v>=10?'#fb7185':v>=2?'#38bdf8':v>0?'#22d3ee':'rgba(125,211,252,.22)';
+        return `<div class="wxBar" title="${String(h).padStart(2,'0')}:00 &middot; ${nf(v,1)} mm &middot; peluang ${nf(p)}%">
+          <span class="wxBv">${v>0?nf(v,0):''}</span><i style="height:${hh}px;background:${col}"></i><em>${h%3===0?String(h).padStart(2,'0'):''}</em></div>`;
+      }).join('');
+      box.innerHTML=`<div class="wxHd">Curah hujan 24 jam ke depan <span>mm per jam</span></div><div class="wxBars">${bars}</div>`;
+    } else if(box){
+      box.innerHTML='<div class="wxHd">Curah hujan 24 jam ke depan</div><div class="wxNoData">Grafik per jam hanya tersedia saat data langsung aktif.</div>';
+    }
+
+    // tabel 7 hari
+    const dd=$('wxDays');
+    if(dd&&daily.time){
+      const rows=daily.time.map((t,i)=>{
+        const dt=new Date(t+'T00:00:00'), ww=wmo((daily.weather_code||[])[i]);
+        const r=(daily.precipitation_sum||[])[i]||0, p=(daily.precipitation_probability_max||[])[i]||0;
+        const g=(daily.wind_speed_10m_max||[])[i]||0;
+        const mx2=(daily.temperature_2m_max||[])[i], mn=(daily.temperature_2m_min||[])[i];
+        const c=r>=20?'#fb7185':r>=5?'#f59e0b':r>0?'#38bdf8':'#10b981';
+        return `<tr><td><b>${i===0?'Hari ini':hari(dt)}</b><i>${tgl(dt)}</i></td>
+          <td class="wxTd">${ww[1]} ${ww[0]}</td>
+          <td style="color:${c};font-family:var(--mono)">${nf(r,1)}</td>
+          <td style="font-family:var(--mono)">${nf(p)}%</td>
+          <td style="font-family:var(--mono)">${nf(g)}</td>
+          <td style="font-family:var(--mono)">${nf(mn)}&ndash;${nf(mx2)}&deg;</td></tr>`;
+      }).join('');
+      const tot=(daily.precipitation_sum||[]).reduce((a,b)=>a+(b||0),0);
+      const wet=(daily.precipitation_sum||[]).map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0])[0]||[0,0];
+      const wetDay=new Date((daily.time[wet[1]]||daily.time[0])+'T00:00:00');
+      dd.innerHTML=`<div class="wxHd">Prakiraan 7 hari <span>total ${nf(tot,1)} mm &middot; terbasah ${hari(wetDay)} ${tgl(wetDay)} (${nf(wet[0],1)} mm)</span></div>
+        <table class="wxTb"><thead><tr><th>Hari</th><th>Kondisi</th><th>Hujan<br>mm</th><th>Peluang</th><th>Angin<br>km/j</th><th>Suhu &deg;C</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    // evaluasi harian
+    const ev=$('wxEval');
+    if(ev){
+      const imp=impacts(rainToday,probToday,gustToday,w[2]);
+      ev.innerHTML=`
+        <div class="wxVerdict" style="border-color:${lv.c}55;background:${lv.bg}">
+          <b style="color:${lv.c}">Evaluasi hari ini: ${lv.k}</b><span>${lv.t}</span></div>
+        <div class="wxBlk"><b>Dampak pada penyelidikan</b><ul>${imp.map(x=>'<li>'+x+'</li>').join('')}</ul></div>
+        <div class="wxBlk"><b>Risiko geoteknik</b><p>${geotech(rainToday)}</p></div>
+        <div class="wxBlk"><b>Saran teknis</b><p>${plan(rainToday,probToday,gustToday)}</p></div>
+        ${offline?'<div class="wxWarn">Data langsung tidak tersedia. Angka di atas adalah perkiraan pola iklim Banyuwangi (musim hujan November&ndash;Maret, curah 200&ndash;300 mm/bulan, suhu 24&ndash;32 &deg;C, kelembapan 78&ndash;85%), bukan pengamatan hari ini.</div>':''}`;
+    }
+    const st=$('wxStamp');
+    if(st) st.innerHTML=offline?'Mode perkiraan iklim &middot; sambungkan internet untuk data langsung':'Sumber: Open-Meteo (model ECMWF) &middot; diperbarui '+WX.stamp;
+  }
+
+  function climateFallback(){
+    const now=new Date(), m=now.getMonth()+1;
+    const wet=(m>=11||m<=3);
+    const rain=wet?28:8, prob=wet?80:35, gust=22, code=wet?63:2;
+    const days=[...Array(7)].map((_,i)=>{
+      const t=new Date(now.getTime()+i*864e5);
+      const r=wet?(15+((i*7)%18)):(3+((i*5)%6));
+      return {t,r,p:wet?(65+((i*5)%25)):(25+((i*4)%20)),g:18+((i*3)%10),c:r>15?63:r>5?61:2};
+    });
+    return {offline:true,current:{temperature_2m:wet?27.5:28.6,apparent_temperature:wet?30.2:31.4,relative_humidity_2m:wet?85:76,
+      wind_speed_10m:9,wind_gusts_10m:gust,precipitation:wet?1.2:0,cloud_cover:wet?88:45,weather_code:code},
+      daily:{time:days.map(d=>d.t.toISOString().slice(0,10)),weather_code:days.map(d=>d.c),temperature_2m_max:days.map(()=>31),
+        temperature_2m_min:days.map(()=>24),precipitation_sum:days.map(d=>d.r),precipitation_probability_max:days.map(d=>d.p),
+        wind_speed_10m_max:days.map(d=>d.g),sunrise:['2026-01-01T05:12'],sunset:['2026-01-01T17:38']},
+      hourly:null};
+  }
+
+  async function load(){
+    const st=$('wxStamp'); if(st) st.innerHTML='memuat data Open-Meteo&hellip;';
+    const url='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+
+      '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m'+
+      '&hourly=precipitation,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset'+
+      '&timezone='+encodeURIComponent(TZ)+'&forecast_days=7&wind_speed_unit=kmh';
+    try{
+      const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),9000);
+      const r=await fetch(url,{signal:ctl.signal,cache:'no-store'}); clearTimeout(to);
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const d=await r.json();
+      WX.data=d; WX.stamp=new Date().toLocaleString('id-ID',{timeZone:TZ,hour12:false,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+      render(d,false);
+    }catch(e){
+      WX.stamp='-';
+      render(climateFallback(),true);
+    }
+  }
+  function init(){
+    const card=$('wxCard'); if(!card||WX.on) return; WX.on=true;
+    card.innerHTML=shell();
+    const b=$('wxRefresh'); if(b) b.addEventListener('click',load);
+    load(); setInterval(load,30*60*1000);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  setTimeout(init,1200);
+  window.wxReload=load;
 })();
 
 </script>
